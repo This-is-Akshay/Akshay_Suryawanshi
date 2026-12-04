@@ -1216,6 +1216,11 @@ main > section:nth-of-type(even) {
     text-align: center;
 }
 
+/* component display rules must not override the hidden attribute */
+.projects__more-toggle[hidden] {
+    display: none;
+}
+
 .project-card__header {
     display: flex;
     align-items: center;
