@@ -1988,6 +1988,44 @@ main > section:nth-of-type(even) {
 }
 
 /* ---------------------------------------------------------------------
+   17b. Large screens (>=1600px)
+   Wider container and a slightly larger root size so the hero and grids
+   fill a 1920-2560px monitor instead of sitting in a narrow column.
+   --------------------------------------------------------------------- */
+@media (min-width: 1600px) {
+    html {
+        font-size: 106.25%;     /* 17px: the rem-based scale grows with it */
+    }
+
+    :root {
+        --container-max: 1400px;
+        --container-padding: 2rem;
+    }
+
+    .profile-photo {
+        width: clamp(240px, 20vw, 380px);
+        height: clamp(240px, 20vw, 380px);
+    }
+
+    .hero__one-liner,
+    .hero__narrative,
+    .hero__stats,
+    .hero__keywords,
+    .hero__cert-badges {
+        max-width: 44rem;
+    }
+
+    .timeline {
+        max-width: 64rem;
+    }
+
+    .experience__intro,
+    .leadership__prose {
+        max-width: 56rem;
+    }
+}
+
+/* ---------------------------------------------------------------------
    18. Print
    --------------------------------------------------------------------- */
 @media print {
