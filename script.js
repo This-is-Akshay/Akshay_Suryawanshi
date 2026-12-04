@@ -231,31 +231,47 @@ function copyLinkedIn() {
     // Navigation
     // ===================================
     const Navigation = {
+        backdrop: null,
+
         init() {
+            // Dimmed backdrop behind the mobile menu; clicking it closes the menu
+            if (elements.navMenu) {
+                this.backdrop = document.createElement('div');
+                this.backdrop.className = 'nav__backdrop';
+                this.backdrop.setAttribute('aria-hidden', 'true');
+                elements.navMenu.parentNode.insertBefore(this.backdrop, elements.navMenu);
+                this.backdrop.addEventListener('click', () => this.closeMenu(true));
+            }
+
             // Mobile menu toggle
-            elements.navToggle?.addEventListener('click', () => this.openMenu());
-            elements.navClose?.addEventListener('click', () => this.closeMenu());
+            elements.navToggle?.addEventListener('click', () => {
+                if (elements.navMenu?.classList.contains('show')) {
+                    this.closeMenu(true);
+                } else {
+                    this.openMenu();
+                }
+            });
+            elements.navClose?.addEventListener('click', () => this.closeMenu(true));
 
-            // Close menu when clicking a link
+            // Close menu when clicking a link (focus follows the in-page jump)
             elements.navLinks.forEach(link => {
-                link.addEventListener('click', () => this.closeMenu());
+                link.addEventListener('click', () => this.closeMenu(false));
             });
 
-            // Close menu when clicking outside
-            document.addEventListener('click', (e) => {
-                if (elements.navMenu?.classList.contains('show') &&
-                    !elements.navMenu.contains(e.target) &&
-                    !elements.navToggle?.contains(e.target)) {
-                    this.closeMenu();
-                }
-            });
-
-            // Close menu on escape key
+            // Escape closes and returns focus; Tab stays inside the open menu
             document.addEventListener('keydown', (e) => {
-                if (e.key === 'Escape' && elements.navMenu?.classList.contains('show')) {
-                    this.closeMenu();
-                    elements.navToggle?.focus();
+                if (!elements.navMenu?.classList.contains('show')) return;
+                if (e.key === 'Escape') {
+                    this.closeMenu(true);
+                } else if (e.key === 'Tab') {
+                    this.trapFocus(e);
                 }
+            });
+
+            // Close the drawer if the viewport grows to the full-nav layout
+            const desktopNav = window.matchMedia('(min-width: 1100px)');
+            desktopNav.addEventListener('change', (e) => {
+                if (e.matches) this.closeMenu(false);
             });
 
             // Header scroll effect
@@ -268,16 +284,54 @@ function copyLinkedIn() {
             this.initScrollSpy();
         },
 
-        openMenu() {
-            elements.navMenu?.classList.add('show');
-            elements.navToggle?.setAttribute('aria-expanded', 'true');
-            document.body.style.overflow = 'hidden';
+        focusables() {
+            return Array.from(elements.navMenu.querySelectorAll('a[href], button:not([disabled])'))
+                .filter(el => el.offsetParent !== null);
         },
 
-        closeMenu() {
-            elements.navMenu?.classList.remove('show');
+        openMenu() {
+            if (!elements.navMenu) return;
+            elements.navMenu.classList.add('show');
+            this.backdrop?.classList.add('show');
+            elements.navToggle?.setAttribute('aria-expanded', 'true');
+            document.body.style.overflow = 'hidden';
+            // Move focus into the menu. The drawer can still be mid style-change
+            // (e.g. under reduced motion), so retry for a few frames until it lands.
+            const focusFirst = (tries) => {
+                const first = this.focusables()[0];
+                if (!first) return;
+                first.focus({ preventScroll: true });
+                if (document.activeElement !== first && tries > 0) {
+                    requestAnimationFrame(() => focusFirst(tries - 1));
+                }
+            };
+            focusFirst(5);
+        },
+
+        closeMenu(returnFocus) {
+            if (!elements.navMenu?.classList.contains('show')) return;
+            elements.navMenu.classList.remove('show');
+            this.backdrop?.classList.remove('show');
             elements.navToggle?.setAttribute('aria-expanded', 'false');
             document.body.style.overflow = '';
+            if (returnFocus) elements.navToggle?.focus({ preventScroll: true });
+        },
+
+        trapFocus(e) {
+            const items = this.focusables();
+            if (!items.length) return;
+            const first = items[0];
+            const last = items[items.length - 1];
+            if (e.shiftKey && document.activeElement === first) {
+                e.preventDefault();
+                last.focus();
+            } else if (!e.shiftKey && document.activeElement === last) {
+                e.preventDefault();
+                first.focus();
+            } else if (!elements.navMenu.contains(document.activeElement)) {
+                e.preventDefault();
+                first.focus();
+            }
         },
 
         handleScroll() {
@@ -425,6 +479,112 @@ function copyLinkedIn() {
                     header.style.display = '';
                 } else {
                     header.style.display = 'none';
+                }
+            });
+
+            ProjectLimit.reset();
+        }
+    };
+
+    // ===================================
+    // Projects: phones show the first 6 cards of the active filter,
+    // plus a "Show all projects" button (aria-expanded).
+    // ===================================
+    const ProjectLimit = {
+        LIMIT: 6,
+        expanded: false,
+        mq: window.matchMedia('(max-width: 768px)'),
+        button: document.getElementById('projects-more-toggle'),
+
+        init() {
+            if (!this.button) return;
+            this.button.addEventListener('click', () => {
+                this.expanded = !this.expanded;
+                this.apply();
+                if (!this.expanded) {
+                    // collapsed content no longer pushes the page down: keep the button in view
+                    const r = this.button.getBoundingClientRect();
+                    if (r.top < 0 || r.bottom > window.innerHeight) {
+                        this.button.scrollIntoView({ block: 'center', behavior: 'instant' });
+                    }
+                }
+            });
+            this.mq.addEventListener('change', () => this.apply());
+            this.apply();
+        },
+
+        reset() {
+            this.expanded = false;
+            this.apply();
+        },
+
+        apply() {
+            if (!this.button) return;
+            const limited = this.mq.matches && !this.expanded;
+            const matching = Array.from(elements.projectCards).filter(c => !c.classList.contains('hidden'));
+            matching.forEach((card, i) => card.classList.toggle('is-limited', limited && i >= this.LIMIT));
+            elements.projectCards.forEach(card => {
+                if (card.classList.contains('hidden')) card.classList.remove('is-limited');
+            });
+
+            // Hide category headers whose grid currently shows no cards
+            document.querySelectorAll('.projects__grid').forEach(grid => {
+                const header = grid.previousElementSibling;
+                if (!header || !header.classList.contains('projects__category')) return;
+                const anyVisible = Array.from(grid.querySelectorAll('.project-card'))
+                    .some(c => !c.classList.contains('hidden') && !c.classList.contains('is-limited'));
+                header.classList.toggle('is-empty', !anyVisible);
+            });
+
+            const needed = this.mq.matches && matching.length > this.LIMIT;
+            this.button.hidden = !needed;
+            this.button.setAttribute('aria-expanded', String(this.expanded));
+            const label = this.button.querySelector('.impact-toggle__label');
+            if (label) label.textContent = this.expanded ? 'Show fewer projects' : 'Show all projects';
+        }
+    };
+
+    // ===================================
+    // Core Domains: <=768px each card becomes an expand/collapse item
+    // (heading button + aria-expanded); restored to static cards above.
+    // ===================================
+    const DomainAccordion = {
+        mq: window.matchMedia('(max-width: 768px)'),
+        cards: document.querySelectorAll('#domains .highlight-card'),
+        chevron: '<svg class="icon highlight-card__chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>',
+
+        init() {
+            if (!this.cards.length) return;
+            this.mq.addEventListener('change', () => this.sync());
+            this.sync();
+        },
+
+        sync() {
+            this.cards.forEach((card, i) => {
+                const title = card.querySelector('.highlight-card__title');
+                const desc = card.querySelector('.highlight-card__description');
+                if (!title || !desc) return;
+                const btn = title.querySelector('.highlight-card__toggle');
+                if (this.mq.matches && !btn) {
+                    desc.id = desc.id || `domain-desc-${i + 1}`;
+                    const b = document.createElement('button');
+                    b.type = 'button';
+                    b.className = 'highlight-card__toggle';
+                    b.setAttribute('aria-expanded', 'false');
+                    b.setAttribute('aria-controls', desc.id);
+                    b.innerHTML = '<span></span>' + this.chevron;
+                    b.firstChild.textContent = title.textContent;
+                    title.textContent = '';
+                    title.appendChild(b);
+                    desc.hidden = true;
+                    b.addEventListener('click', () => {
+                        const open = b.getAttribute('aria-expanded') === 'true';
+                        b.setAttribute('aria-expanded', String(!open));
+                        desc.hidden = open;
+                    });
+                } else if (!this.mq.matches && btn) {
+                    title.textContent = btn.firstChild.textContent;
+                    desc.hidden = false;
                 }
             });
         }
@@ -601,6 +761,8 @@ function copyLinkedIn() {
         Navigation.init();
         BackToTop.init();
         ProjectFilters.init();
+        ProjectLimit.init();
+        DomainAccordion.init();
         ProjectAccordion.init();
         TimelineAccordion.init();
         RevealOnScroll.init();
@@ -633,6 +795,9 @@ document.addEventListener('DOMContentLoaded', function() {
 
     var contactBtn = document.getElementById('download-resume-contact');
     if (contactBtn) contactBtn.addEventListener('click', downloadResume);
+
+    var menuCvBtn = document.getElementById('download-resume-menu');
+    if (menuCvBtn) menuCvBtn.addEventListener('click', downloadResume);
 
     // Profile photo: block the context menu (was an inline handler the CSP blocked)
     var profilePhoto = document.querySelector('.profile-photo');

@@ -438,6 +438,8 @@ main > section:nth-of-type(even) {
 
 /* ---------------------------------------------------------------------
    5. Header & navigation
+   Full nav from 1100px. Below that: theme toggle + hamburger on the right,
+   and a drawer with a dimmed backdrop and a Download CV button.
    --------------------------------------------------------------------- */
 .header {
     position: fixed;
@@ -458,13 +460,14 @@ main > section:nth-of-type(even) {
 .nav {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    gap: var(--sp-8);
     height: 100%;
 }
 
 .nav__logo {
     display: flex;
     align-items: center;
+    margin-right: auto;
 }
 
 .logo-text {
@@ -491,6 +494,7 @@ main > section:nth-of-type(even) {
     display: flex;
     align-items: center;
     gap: var(--sp-32);
+    margin-right: var(--sp-16);
 }
 
 .nav__list {
@@ -543,6 +547,16 @@ main > section:nth-of-type(even) {
     border-radius: var(--radius-btn);
 }
 
+.nav__toggle:hover,
+.nav__close:hover {
+    background: var(--color-bg-tint);
+}
+
+.nav__cv,
+.nav__backdrop {
+    display: none;
+}
+
 .theme-toggle {
     display: flex;
     align-items: center;
@@ -569,34 +583,69 @@ main > section:nth-of-type(even) {
         display: flex;
     }
 
+    .nav__backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: var(--color-backdrop);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity var(--dur-base) var(--ease-out), visibility 0s linear var(--dur-base);
+        z-index: 1;
+    }
+
+    .nav__backdrop.show {
+        opacity: 1;
+        visibility: visible;
+        transition: opacity var(--dur-base) var(--ease-out);
+    }
+
+    /* Drawer: hidden (and out of the tab order) until opened */
     .nav__menu {
         position: fixed;
         top: 0;
-        right: -100%;
-        width: min(300px, 80%);
-        height: 100vh;
-        background: var(--color-bg);
+        right: 0;
+        bottom: 0;
+        width: min(20rem, 85vw);
+        margin: 0;
+        display: flex;
         flex-direction: column;
+        align-items: stretch;
         justify-content: flex-start;
-        padding: var(--sp-64) var(--sp-32);
-        gap: var(--sp-48);
+        gap: var(--sp-24);
+        padding: var(--sp-64) var(--sp-24) var(--sp-24);
+        overflow-y: auto;
+        background: var(--color-surface);
+        border-left: 1px solid var(--card-border);
         box-shadow: var(--card-shadow-hover);
-        transition: right var(--dur-slow) var(--ease-out);
-        z-index: 1001;
+        transform: translateX(100%);
+        visibility: hidden;
+        transition: transform var(--dur-slow) var(--ease-out), visibility 0s linear var(--dur-slow);
+        z-index: 2;
     }
 
     .nav__menu.show {
-        right: 0;
+        transform: none;
+        visibility: visible;
+        transition: transform var(--dur-slow) var(--ease-out);
     }
 
     .nav__list {
         flex-direction: column;
-        align-items: flex-start;
-        gap: var(--sp-16);
+        align-items: stretch;
+        gap: 0;
     }
 
     .nav__link {
+        display: flex;
+        align-items: center;
+        min-height: 3rem;
         font-size: var(--fs-18);
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    .nav__link::after {
+        display: none;
     }
 
     .nav__close {
@@ -604,6 +653,12 @@ main > section:nth-of-type(even) {
         position: absolute;
         top: var(--sp-8);
         right: var(--sp-8);
+    }
+
+    .nav__cv {
+        display: inline-flex;
+        width: 100%;
+        margin-top: auto;
     }
 }
 
@@ -1150,8 +1205,15 @@ main > section:nth-of-type(even) {
     padding: var(--sp-32);
 }
 
-.project-card.hidden {
+.project-card.hidden,
+.project-card.is-limited,
+.projects__category.is-empty {
     display: none;
+}
+
+.projects__more {
+    margin-top: var(--sp-32);
+    text-align: center;
 }
 
 .project-card__header {
@@ -1616,7 +1678,12 @@ main > section:nth-of-type(even) {
 .contact__details p,
 .contact__details a {
     color: var(--color-text-muted);
-    word-break: break-word;
+    overflow-wrap: normal;
+    word-break: normal;
+}
+
+.nowrap {
+    white-space: nowrap;
 }
 
 .contact__details a:hover {
@@ -1625,6 +1692,7 @@ main > section:nth-of-type(even) {
 
 .contact__revealed {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: var(--sp-12);
 }
@@ -1737,6 +1805,108 @@ main > section:nth-of-type(even) {
 
 .toast__icon {
     color: #4ADE80;
+}
+
+/* ---------------------------------------------------------------------
+   15b. Core Domains as expand/collapse items (<=768px)
+   Buttons are injected by script.js only at this width.
+   --------------------------------------------------------------------- */
+@media (max-width: 768px) {
+    #domains .highlights__grid {
+        gap: var(--sp-12);
+    }
+
+    #domains .highlight-card {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        align-items: center;
+        column-gap: var(--sp-16);
+        padding: var(--sp-12) var(--sp-16);
+    }
+
+    #domains .highlight-card:hover {
+        transform: none;
+    }
+
+    #domains .highlight-card__icon {
+        width: 2.5rem;
+        height: 2.5rem;
+        margin: 0;
+    }
+
+    #domains .highlight-card__icon svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    #domains .highlight-card__title {
+        margin: 0;
+        font-size: var(--fs-16);
+    }
+
+    #domains .highlight-card__description {
+        grid-column: 1 / -1;
+        margin-top: var(--sp-12);
+    }
+
+    .highlight-card__toggle {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--sp-8);
+        width: 100%;
+        min-height: 2.75rem;
+        font: inherit;
+        letter-spacing: inherit;
+        line-height: inherit;
+        color: inherit;
+        text-align: left;
+    }
+
+    .highlight-card__chevron {
+        color: var(--color-accent);
+        transition: transform var(--dur-base) var(--ease-out);
+    }
+
+    .highlight-card__toggle[aria-expanded="true"] .highlight-card__chevron {
+        transform: rotate(180deg);
+    }
+}
+
+/* ---------------------------------------------------------------------
+   15c. Touch targets: >=44x44px hit area on touch devices.
+   A centred pseudo-element enlarges the hit area; the visual size of
+   chips and small buttons stays the same.
+   --------------------------------------------------------------------- */
+@media (pointer: coarse) {
+    a.hero__cert-badge,
+    .contact__copy-btn,
+    .cert-card__verify,
+    .contact__revealed a,
+    .impact-toggle,
+    .case-study-card__toggle {
+        position: relative;
+    }
+
+    a.hero__cert-badge::after,
+    .contact__copy-btn::after,
+    .cert-card__verify::after,
+    .contact__revealed a::after,
+    .impact-toggle::after,
+    .case-study-card__toggle::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: max(100%, 2.75rem);
+        height: max(100%, 2.75rem);
+        transform: translate(-50%, -50%);
+    }
+
+    /* keep neighbouring hit areas from overlapping */
+    .hero__cert-badges {
+        gap: var(--sp-24) var(--sp-8);
+    }
 }
 
 /* ---------------------------------------------------------------------
