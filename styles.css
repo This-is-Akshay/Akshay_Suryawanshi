@@ -28,6 +28,19 @@
     --color-footer-text: #CBD5E1;
     --color-backdrop: rgba(15, 23, 42, 0.5);
 
+    /* Chip tiers */
+    --tag-text: #475569;                  /* (a) topic tags */
+    --tag-bg: #F1F5F9;
+    --cred-text: #0B1F3A;                 /* (b) credentials (hero) */
+    --cred-bg: #FFFFFF;
+    --cred-border: #CBD5E1;
+    --cred-icon: var(--color-accent);
+
+    /* Section background (set per section; used for rings that sit on it) */
+    --section-bg: var(--color-bg);
+    --timeline-line: var(--color-border);
+    --timeline-indent: 2rem;
+
     /* Depth */
     --card-border: transparent;
     --card-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 4px 16px rgba(15, 23, 42, 0.06);
@@ -43,6 +56,7 @@
     --fw-heading: 700;
     --fw-display: 800;
     --fs-12: 0.75rem;
+    --fs-13: 0.8125rem;   /* chip text (requested exception to the scale) */
     --fs-14: 0.875rem;
     --fs-16: 1rem;
     --fs-18: 1.125rem;
@@ -105,6 +119,14 @@
     --color-footer-bg: #111A2E;
     --color-footer-text: #94A3B8;
     --color-backdrop: rgba(0, 0, 0, 0.6);
+
+    --tag-text: #CBD5E1;
+    --tag-bg: #1E293B;
+    --cred-text: #E2E8F0;
+    --cred-bg: var(--color-surface);
+    --cred-border: rgba(255, 255, 255, 0.12);
+    --cred-icon: #60A5FA;
+    --timeline-line: rgba(255, 255, 255, 0.12);
 
     --card-border: rgba(255, 255, 255, 0.06);
     --card-shadow: none;
@@ -214,7 +236,7 @@ button {
    --------------------------------------------------------------------- */
 
 /* Eyebrow labels */
-.case-study-card__tag,
+.hero__group-label,
 .timeline__summary-title,
 .leadership__heading,
 .case-study-card__details h4,
@@ -229,37 +251,104 @@ button {
     color: var(--color-accent);
 }
 
-/* One chip style for every tag, pill and badge */
+/* Chips come in three tiers:
+   (a) topic tags   - hero skills, project tags, case-study tags, ownership badges
+   (b) credentials  - hero certification chips only
+   (c) status       - Remote/Onsite (accent outline), NEW and Verify (success outline) */
+
+/* (a) Topic tags: quiet neutral */
 .hero__keyword,
-.hero__cert-badge,
 .project-card__domain,
 .tag,
-.ownership-badge,
-.timeline__location {
+.case-study-card__tag,
+.ownership-badge {
     display: inline-flex;
     align-items: center;
-    gap: var(--sp-4);
     padding: var(--sp-4) var(--sp-8);
     font-family: var(--font-body);
-    font-size: var(--fs-12);
+    font-size: var(--fs-13);
     font-weight: var(--fw-semibold);
-    line-height: 1.5;
+    line-height: 1.4;
     letter-spacing: 0;
     text-transform: none;
-    color: var(--color-accent);
-    background: var(--color-accent-soft);
+    color: var(--tag-text);
+    background: var(--tag-bg);
     border: 0;
     border-radius: var(--radius-chip);
     white-space: nowrap;
 }
 
-a.hero__cert-badge {
-    transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+/* (b) Credentials: outlined, with a shield-check icon */
+.hero__cert-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: var(--sp-4) var(--sp-8);
+    font-family: var(--font-body);
+    font-size: var(--fs-13);
+    font-weight: var(--fw-semibold);
+    line-height: 1.4;
+    color: var(--cred-text);
+    background: var(--cred-bg);
+    border: 1px solid var(--cred-border);
+    border-radius: var(--radius-chip);
+    white-space: nowrap;
+    transition: border-color var(--dur-fast) var(--ease-out);
 }
 
-a.hero__cert-badge:hover {
-    background: var(--color-accent);
-    color: var(--color-on-accent);
+.hero__cert-icon {
+    flex-shrink: 0;
+    color: var(--cred-icon);
+}
+
+/* external-link icon: space reserved, shown on hover/focus (always on touch) */
+.hero__cert-ext {
+    flex-shrink: 0;
+    color: var(--color-accent);
+    opacity: 0;
+    transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+a.hero__cert-badge:hover,
+a.hero__cert-badge:focus-visible {
+    color: var(--cred-text);
+    border-color: var(--color-accent);
+}
+
+a.hero__cert-badge:hover .hero__cert-ext,
+a.hero__cert-badge:focus-visible .hero__cert-ext {
+    opacity: 1;
+}
+
+@media (hover: none) {
+    .hero__cert-ext {
+        opacity: 1;
+    }
+}
+
+/* (c) Status: subtle outline */
+.timeline__location,
+.cert-card__ribbon {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px var(--sp-8);
+    font-family: var(--font-body);
+    font-size: var(--fs-12);
+    font-weight: var(--fw-semibold);
+    line-height: 1.4;
+    letter-spacing: 0.02em;
+    background: transparent;
+    border: 1px solid currentColor;
+    border-radius: var(--radius-chip);
+    white-space: nowrap;
+}
+
+.timeline__location {
+    color: var(--color-accent);
+}
+
+.cert-card__ribbon {
+    color: var(--color-success);
 }
 
 /* Buttons */
@@ -370,8 +459,8 @@ a.hero__cert-badge:hover {
 
 /* ---------------------------------------------------------------------
    4. Layout, section rhythm and section headers
-   Headers: accent rule, H2, muted subtitle. Left-aligned from 641px,
-   centred only on phones. Body copy is always left-aligned.
+   Headers: accent rule, H2, muted subtitle. Left-aligned at every width,
+   like the hero and the body copy.
    --------------------------------------------------------------------- */
 .container {
     width: 100%;
@@ -385,8 +474,13 @@ a.hero__cert-badge:hover {
 }
 
 /* Alternate white / tint so the page has rhythm (hero is section 1) */
+.section {
+    --section-bg: var(--color-bg);
+    background: var(--section-bg);
+}
+
 main > section:nth-of-type(even) {
-    background: var(--color-bg-tint);
+    --section-bg: var(--color-bg-tint);
 }
 
 .section__title {
@@ -419,18 +513,6 @@ main > section:nth-of-type(even) {
 }
 
 @media (max-width: 640px) {
-    .section__title,
-    .section__subtitle {
-        text-align: center;
-        margin-left: auto;
-        margin-right: auto;
-    }
-
-    .section__title::before {
-        margin-left: auto;
-        margin-right: auto;
-    }
-
     .section__subtitle {
         margin-bottom: var(--sp-32);
     }
@@ -665,14 +747,14 @@ main > section:nth-of-type(even) {
 /* ---------------------------------------------------------------------
    6. Hero
    Phone/tablet: photo on top, everything left-aligned.
-   Desktop (>=1024px): 60/40 grid, photo beside the name block.
+   Desktop (>=1024px): a two-column top block (name -> stats beside the
+   photo, photo centred against it); bio, Read more and chips span below.
    --------------------------------------------------------------------- */
 /* .section.hero outranks the .section padding shorthand at every breakpoint,
    so the fixed header can never cover the H1 (min. header + 24px). */
 .section.hero {
     padding-top: calc(var(--header-height) + var(--hero-gap));
     padding-bottom: var(--section-pad);
-    background: var(--color-bg);
 }
 
 .hero__container {
@@ -681,9 +763,9 @@ main > section:nth-of-type(even) {
     gap: var(--sp-24);
 }
 
-.hero__content {
+.hero__intro,
+.hero__details {
     min-width: 0;
-    text-align: left;
 }
 
 .hero__visual {
@@ -695,15 +777,25 @@ main > section:nth-of-type(even) {
 @media (min-width: 1024px) {
     .hero__container {
         grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-        gap: var(--sp-64);
-        align-items: start;
+        grid-template-areas:
+            "intro   photo"
+            "details details";
+        column-gap: var(--sp-64);
+        row-gap: var(--sp-40);
+        align-items: center;
     }
 
+    .hero__intro { grid-area: intro; }
+    .hero__details { grid-area: details; }
+
     .hero__visual {
+        grid-area: photo;
         order: 0;
         justify-content: center;
-        /* sits beside the name / tagline / CTA block, not mid-hero */
-        padding-top: var(--sp-8);
+    }
+
+    .hero__intro .hero__stats {
+        margin-bottom: 0;
     }
 }
 
@@ -754,10 +846,12 @@ main > section:nth-of-type(even) {
     }
 }
 
-/* Stat strip: one row of three at every width, thin dividers, no boxes */
+/* Stat strip: one row of three at every width, thin dividers, no boxes.
+   The middle column never squeezes below its content, so the region
+   list ("US . EU . AU . NZ") stays on one line. */
 .hero__stats {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr) minmax(max-content, 1fr) minmax(0, 1fr);
     max-width: 40rem;
     margin: 0 0 var(--sp-32);
     padding: var(--sp-16) 0;
@@ -806,6 +900,7 @@ main > section:nth-of-type(even) {
     line-height: 1.35;
     color: var(--color-text-muted);
     margin-top: var(--sp-4);
+    white-space: nowrap;
 }
 
 @media (max-width: 540px) {
@@ -822,6 +917,16 @@ main > section:nth-of-type(even) {
     }
 }
 
+@media (max-width: 400px) {
+    .hero__stat {
+        padding: 0 var(--sp-8);
+    }
+
+    .hero__stat-sublabel {
+        letter-spacing: -0.01em;
+    }
+}
+
 .hero__narrative {
     font-size: var(--fs-16);
     line-height: var(--lh-body);
@@ -829,6 +934,12 @@ main > section:nth-of-type(even) {
     max-width: 40rem;
     margin: 0 0 var(--sp-24);
     text-align: left;
+}
+
+@media (min-width: 1024px) {
+    .hero__details .hero__narrative {
+        max-width: none;
+    }
 }
 
 /* Hero "Read more": paragraphs 2-4 collapse with a grid-rows transition */
@@ -850,25 +961,25 @@ main > section:nth-of-type(even) {
 }
 
 .hero__more {
-    margin: calc(-1 * var(--sp-8)) 0 var(--sp-24);
+    margin: calc(-1 * var(--sp-8)) 0 var(--sp-32);
 }
 
-/* Skill chips and cert chips share one alignment: left, at every width */
+/* Two chip groups: Expertise (topic tags) and Certifications (credentials).
+   24px between groups, 8px between chips. */
+.hero__group-label {
+    margin-bottom: var(--sp-8);
+}
+
 .hero__keywords,
 .hero__cert-badges {
     display: flex;
     flex-wrap: wrap;
     justify-content: flex-start;
     gap: var(--sp-8);
-    max-width: 40rem;
 }
 
 .hero__keywords {
-    margin-bottom: var(--sp-16);
-}
-
-.hero__cert-badges {
-    margin-bottom: 0;
+    margin-bottom: var(--sp-24);
 }
 
 .social-link {
@@ -919,7 +1030,7 @@ main > section:nth-of-type(even) {
    --------------------------------------------------------------------- */
 .impact-list {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 26.25rem), 1fr));
     gap: var(--sp-16);
 }
 
@@ -950,10 +1061,15 @@ main > section:nth-of-type(even) {
     color: var(--color-text);
 }
 
-/* Only the numbers carry the accent; the phrase reads as body text */
+/* Cards with a number: only the number carries the accent.
+   Cards without one: the key phrase is 600 weight in the text colour. */
 .impact-item p strong {
+    font-weight: var(--fw-semibold);
+    color: var(--color-text);
+}
+
+.impact-item:has(.impact-num) p strong {
     font-weight: inherit;
-    color: inherit;
 }
 
 .impact-num {
@@ -987,11 +1103,13 @@ main > section:nth-of-type(even) {
 }
 
 /* ---------------------------------------------------------------------
-   8. Case studies: first card featured full-width, then a 2x2 grid
+   8. Case studies: first card featured full-width, then a 2x2 grid.
+   Desktop: the featured card is horizontal (text ~65% | button right) and
+   its expanded Problem / Approach / Outcome sit in three columns.
    --------------------------------------------------------------------- */
 .case-studies__grid {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
     gap: var(--sp-24);
     /* an expanded card grows in place without stretching its row sibling */
     align-items: start;
@@ -1013,8 +1131,55 @@ main > section:nth-of-type(even) {
 
     .case-study-card:first-child .case-study-card__summary {
         font-size: var(--fs-18);
-        max-width: 48rem;
     }
+}
+
+@media (min-width: 1024px) {
+    .case-study-card:first-child {
+        display: grid;
+        grid-template-columns: minmax(0, 65%) minmax(0, 1fr);
+        column-gap: var(--sp-32);
+        align-items: center;
+    }
+
+    .case-study-card:first-child > .case-study-card__header,
+    .case-study-card:first-child > .case-study-card__title,
+    .case-study-card:first-child > .case-study-card__summary {
+        grid-column: 1;
+    }
+
+    .case-study-card:first-child > .case-study-card__summary {
+        margin-bottom: 0;
+    }
+
+    .case-study-card:first-child > .case-study-card__toggle {
+        grid-column: 2;
+        grid-row: 1 / span 3;
+        justify-self: end;
+        align-self: center;
+    }
+
+    .case-study-card:first-child > .case-study-card__details {
+        grid-column: 1 / -1;
+        margin-top: var(--sp-24);
+    }
+
+    /* Problem | Approach | Outcome, then tools across the full width */
+    .case-study-card:first-child .case-study-card__details:not([hidden]) {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        column-gap: var(--sp-32);
+        align-items: start;
+    }
+
+    .case-study-card:first-child .case-study-card__details h4:nth-of-type(1) { grid-column: 1; grid-row: 1; }
+    .case-study-card:first-child .case-study-card__details p:nth-of-type(1)  { grid-column: 1; grid-row: 2; }
+    .case-study-card:first-child .case-study-card__details h4:nth-of-type(2) { grid-column: 2; grid-row: 1; margin-top: 0; }
+    .case-study-card:first-child .case-study-card__details p:nth-of-type(2)  { grid-column: 2; grid-row: 2; }
+    .case-study-card:first-child .case-study-card__details h4:nth-of-type(3) { grid-column: 3; grid-row: 1; margin-top: 0; }
+    .case-study-card:first-child .case-study-card__details p:nth-of-type(3)  { grid-column: 3; grid-row: 2; }
+    .case-study-card:first-child .case-study-card__details h4:nth-of-type(4) { grid-column: 1 / -1; grid-row: 3; margin-top: var(--sp-16); }
+    .case-study-card:first-child .case-study-card__details .case-study-card__tools { grid-column: 1 / -1; grid-row: 4; }
 }
 
 .case-study-card {
@@ -1026,7 +1191,7 @@ main > section:nth-of-type(even) {
 .case-study-card__header {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--sp-4) var(--sp-16);
+    gap: var(--sp-8);
     margin-bottom: var(--sp-12);
 }
 
@@ -1071,9 +1236,10 @@ main > section:nth-of-type(even) {
 
 /* ---------------------------------------------------------------------
    9. Core domains (7 cards)
-   >=1024px: 4 + 3 with the last row centred.
-   769-1023px: first card featured full-width + 2 columns (no orphan).
-   <=768px: single column of expand/collapse items (see P4 rules).
+   >=1440px: 4 + 3 with the last row centred.
+   1024-1439px: 3 columns; the 7th card spans the row as a horizontal card.
+   769-1023px: 2 columns; the 7th card spans the row as a horizontal card.
+   <=768px: single column of expand/collapse items (see 15b).
    --------------------------------------------------------------------- */
 .highlights__grid {
     display: flex;
@@ -1085,7 +1251,7 @@ main > section:nth-of-type(even) {
 .highlight-card {
     flex: 1 1 100%;
     min-width: 0;
-    padding: var(--sp-32);
+    padding: var(--sp-24);
     text-align: left;
 }
 
@@ -1093,16 +1259,35 @@ main > section:nth-of-type(even) {
     .highlight-card {
         flex: 0 1 calc((100% - var(--sp-24)) / 2);
     }
+}
 
-    .highlight-card:first-child {
-        flex-basis: 100%;
+@media (min-width: 1024px) and (max-width: 1439px) {
+    .highlight-card {
+        flex: 0 1 calc((100% - 2 * var(--sp-24)) / 3);
     }
 }
 
-@media (min-width: 1024px) {
+/* 7th card as a full-width horizontal card (icon left, text right) */
+@media (min-width: 769px) and (max-width: 1439px) {
+    .highlight-card:last-child {
+        flex-basis: 100%;
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        grid-template-areas:
+            "icon title"
+            "icon desc";
+        column-gap: var(--sp-24);
+        align-items: start;
+    }
+
+    .highlight-card:last-child .highlight-card__icon { grid-area: icon; margin: 0; }
+    .highlight-card:last-child .highlight-card__title { grid-area: title; }
+    .highlight-card:last-child .highlight-card__description { grid-area: desc; max-width: 56rem; }
+}
+
+@media (min-width: 1440px) {
     .highlight-card {
         flex: 0 1 calc((100% - 3 * var(--sp-24)) / 4);
-        padding: var(--sp-24);
     }
 }
 
@@ -1195,11 +1380,7 @@ main > section:nth-of-type(even) {
     gap: var(--sp-24);
 }
 
-@media (max-width: 640px) {
-    .projects__filters {
-        justify-content: center;
-    }
-}
+
 
 .project-card {
     padding: var(--sp-32);
@@ -1274,6 +1455,8 @@ main > section:nth-of-type(even) {
     text-transform: uppercase;
     letter-spacing: 0.04em;
     color: var(--color-text-muted);
+    hyphens: none;
+    overflow-wrap: normal;
 }
 
 .metric-badge:first-child {
@@ -1293,6 +1476,34 @@ main > section:nth-of-type(even) {
     line-height: 1.1;
     text-transform: none;
     color: var(--color-accent);
+    white-space: nowrap;      /* never break a value mid-word */
+}
+
+/* Word values ("Org-wide", "NIST", "Lower"...) are not stats: body type */
+.metric-badge--word strong {
+    font-family: var(--font-body);
+    font-size: var(--fs-16);
+    font-weight: var(--fw-semibold);
+    letter-spacing: 0;
+    line-height: 1.5;
+    color: var(--color-text);
+}
+
+/* Narrow phones: a strip may wrap to two columns */
+@media (max-width: 379px) {
+    .project-card__metrics {
+        flex-wrap: wrap;
+        row-gap: var(--sp-12);
+    }
+
+    .metric-badge {
+        flex: 1 1 40%;
+    }
+
+    .metric-badge:nth-child(odd) {
+        border-left: 0;
+        padding-left: 0;
+    }
 }
 
 .project-card__summary {
@@ -1377,12 +1588,12 @@ main > section:nth-of-type(even) {
     color: var(--color-text);
 }
 
-/* Thin neutral line with small accent dots */
+/* 2px neutral line; 10px accent dots centred on it */
 .timeline {
     position: relative;
     max-width: 56rem;
     margin: 0;
-    padding-left: var(--sp-32);
+    padding-left: var(--timeline-indent);
 }
 
 .timeline::before {
@@ -1391,8 +1602,8 @@ main > section:nth-of-type(even) {
     left: 0;
     top: 0;
     bottom: 0;
-    width: 1px;
-    background: var(--color-border);
+    width: 2px;
+    background: var(--timeline-line);
 }
 
 .timeline__item {
@@ -1404,15 +1615,16 @@ main > section:nth-of-type(even) {
     padding-bottom: 0;
 }
 
+/* centre on the 2px line: 1px (line centre) - 5px (half the dot) */
 .timeline__marker {
     position: absolute;
-    left: calc(-1 * var(--sp-32) - 4px);
-    top: calc(var(--sp-32) + 0.5rem);
-    width: 9px;
-    height: 9px;
+    left: calc(-1 * var(--timeline-indent) - 4px);
+    top: calc(var(--sp-32) + 9px);
+    width: 10px;
+    height: 10px;
     background: var(--color-accent);
     border-radius: 50%;
-    box-shadow: 0 0 0 3px var(--color-bg);
+    box-shadow: 0 0 0 3px var(--section-bg);
 }
 
 .timeline__content {
@@ -1513,7 +1725,8 @@ main > section:nth-of-type(even) {
 
 /* ---------------------------------------------------------------------
    13. Certifications: 2 per row on phones, 3 + 3 from 640px,
-   6 in one row from 1600px. Equal heights; dates + Verify sit at the bottom.
+   6 in one row from 1600px. Equal heights; the dates + Verify footer is
+   pushed to the bottom so those rows line up across a row of cards.
    --------------------------------------------------------------------- */
 .certifications__grid {
     display: grid;
@@ -1540,23 +1753,15 @@ main > section:nth-of-type(even) {
     flex-direction: column;
     align-items: center;
     min-width: 0;
-    padding: var(--sp-32) var(--sp-24) var(--sp-24);
+    padding: var(--sp-40) var(--sp-24) var(--sp-24);
     text-align: center;
 }
 
+/* NEW: status chip, same spot on every card, out of the layout flow */
 .cert-card__ribbon {
     position: absolute;
     top: var(--sp-12);
     right: var(--sp-12);
-    padding: var(--sp-4) var(--sp-8);
-    font-size: var(--fs-12);
-    font-weight: var(--fw-semibold);
-    letter-spacing: var(--ls-eyebrow);
-    text-transform: uppercase;
-    line-height: 1.5;
-    color: var(--color-success);
-    background: var(--color-success-soft);
-    border-radius: var(--radius-chip);
 }
 
 .cert-card__badge {
@@ -1572,6 +1777,14 @@ main > section:nth-of-type(even) {
     width: 100%;
     height: 100%;
     object-fit: contain;
+}
+
+/* Dark mode: every badge sits on the same light tile (some PNGs have a
+   white square background) */
+[data-theme="dark"] .cert-card__badge {
+    padding: var(--sp-8);
+    background: #F1F5F9;
+    border-radius: var(--radius-card);
 }
 
 .cert-card__title {
@@ -1592,33 +1805,42 @@ main > section:nth-of-type(even) {
     margin-bottom: var(--sp-12);
 }
 
-.cert-card__dates {
+.cert-card__footer {
     align-self: stretch;
-    font-size: var(--fs-12);
-    font-variant-numeric: tabular-nums;
-    color: var(--color-text-muted);
-    margin-top: auto;           /* pin dates + Verify to the card bottom */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--sp-12);
+    margin-top: auto;
     padding-top: var(--sp-12);
     border-top: 1px solid var(--color-border);
 }
 
+.cert-card__dates {
+    font-size: var(--fs-12);
+    font-variant-numeric: tabular-nums;
+    color: var(--color-text-muted);
+}
+
+/* Verify: status tier, success outline */
 .cert-card__verify {
     display: inline-flex;
     align-items: center;
     gap: var(--sp-4);
-    margin-top: var(--sp-12);
-    padding: var(--sp-8) var(--sp-12);
+    padding: var(--sp-4) var(--sp-12);
     font-size: var(--fs-14);
     font-weight: var(--fw-semibold);
+    line-height: 1.4;
     color: var(--color-success);
-    background: var(--color-success-soft);
+    background: transparent;
+    border: 1px solid currentColor;
     border-radius: var(--radius-btn);
+    transition: background-color var(--dur-fast) var(--ease-out);
 }
 
 .cert-card__verify:hover {
     color: var(--color-success);
-    text-decoration: underline;
-    text-underline-offset: 3px;
+    background: var(--color-success-soft);
 }
 
 @media (max-width: 639px) {
@@ -1643,10 +1865,11 @@ main > section:nth-of-type(even) {
 
 /* ---------------------------------------------------------------------
    14. Contact
+   Phones/tablets: stacked list. Desktop: Location, LinkedIn and
+   Availability as three equal cards, Download CV centred below.
    --------------------------------------------------------------------- */
 .contact__grid {
-    display: flex;
-    justify-content: flex-start;
+    display: block;
 }
 
 .contact__info {
@@ -1661,6 +1884,11 @@ main > section:nth-of-type(even) {
     display: flex;
     gap: var(--sp-16);
     align-items: flex-start;
+    min-width: 0;
+}
+
+.contact__details {
+    min-width: 0;
 }
 
 .contact__icon {
@@ -1721,6 +1949,30 @@ main > section:nth-of-type(even) {
     margin-top: var(--sp-16);
     padding-top: var(--sp-24);
     border-top: 1px solid var(--color-border);
+}
+
+@media (min-width: 1024px) {
+    .contact__info {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        max-width: none;
+    }
+
+    .contact__item {
+        padding: var(--sp-24);
+        background: var(--color-surface);
+        border: 1px solid var(--card-border);
+        border-radius: var(--radius-card);
+        box-shadow: var(--card-shadow);
+    }
+
+    .contact__cv {
+        grid-column: 1 / -1;
+        justify-content: center;
+        margin-top: var(--sp-8);
+        padding-top: 0;
+        border-top: 0;
+    }
 }
 
 /* ---------------------------------------------------------------------
@@ -1984,15 +2236,11 @@ main > section:nth-of-type(even) {
     }
 
     .projects__grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
-    .timeline {
-        padding-left: var(--sp-24);
-    }
-
-    .timeline__marker {
-        left: calc(-1 * var(--sp-24) - 5px);
+    :root {
+        --timeline-indent: 1.5rem;
     }
 }
 
@@ -2017,10 +2265,7 @@ main > section:nth-of-type(even) {
     }
 
     .hero__one-liner,
-    .hero__narrative,
-    .hero__stats,
-    .hero__keywords,
-    .hero__cert-badges {
+    .hero__stats {
         max-width: 44rem;
     }
 
