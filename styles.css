@@ -574,6 +574,8 @@ a.hero__cert-badge:hover {
 
 /* ---------------------------------------------------------------------
    6. Hero
+   Phone/tablet: photo on top, everything left-aligned.
+   Desktop (>=1024px): 60/40 grid, photo beside the name block.
    --------------------------------------------------------------------- */
 /* .section.hero outranks the .section padding shorthand at every breakpoint,
    so the fixed header can never cover the H1 (min. header + 24px). */
@@ -585,24 +587,33 @@ a.hero__cert-badge:hover {
 
 .hero__container {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--sp-48);
-    align-items: center;
-}
-
-@media (min-width: 900px) {
-    .hero__container {
-        grid-template-columns: 1.2fr 0.8fr;
-    }
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-24);
 }
 
 .hero__content {
-    text-align: center;
+    min-width: 0;
+    text-align: left;
 }
 
-@media (min-width: 900px) {
-    .hero__content {
-        text-align: left;
+.hero__visual {
+    order: -1;              /* photo above the name below 1024px */
+    display: flex;
+    justify-content: flex-start;
+}
+
+@media (min-width: 1024px) {
+    .hero__container {
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+        gap: var(--sp-64);
+        align-items: start;
+    }
+
+    .hero__visual {
+        order: 0;
+        justify-content: center;
+        /* sits beside the name / tagline / CTA block, not mid-hero */
+        padding-top: var(--sp-8);
     }
 }
 
@@ -632,47 +643,52 @@ a.hero__cert-badge:hover {
     font-size: var(--fs-18);
     color: var(--color-text);
     max-width: 40rem;
-    margin: var(--sp-12) auto var(--sp-24);
+    margin: var(--sp-12) 0 var(--sp-24);
 }
 
-@media (min-width: 900px) {
-    .hero__one-liner {
-        margin-left: 0;
-        margin-right: 0;
+.hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-16);
+    margin-bottom: var(--sp-32);
+}
+
+.hero__actions .btn {
+    min-height: 3rem;
+}
+
+@media (max-width: 480px) {
+    .hero__actions .btn {
+        flex: 1 1 auto;
     }
 }
 
+/* Stat strip: one row of three at every width, thin dividers, no boxes */
 .hero__stats {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--sp-16);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     max-width: 40rem;
-    margin: 0 auto var(--sp-24);
-}
-
-@media (max-width: 540px) {
-    .hero__stats {
-        grid-template-columns: 1fr;
-        gap: var(--sp-8);
-    }
-}
-
-@media (min-width: 900px) {
-    .hero__stats {
-        margin-left: 0;
-        margin-right: 0;
-    }
+    margin: 0 0 var(--sp-32);
+    padding: var(--sp-16) 0;
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
 }
 
 .hero__stat {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    text-align: left;
-    padding: var(--sp-16);
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-card);
+    min-width: 0;
+    padding: 0 var(--sp-16);
+}
+
+.hero__stat:first-child {
+    padding-left: 0;
+}
+
+.hero__stat + .hero__stat {
+    border-left: 1px solid var(--color-border);
 }
 
 .hero__stat-value {
@@ -702,20 +718,27 @@ a.hero__cert-badge:hover {
     margin-top: var(--sp-4);
 }
 
+@media (max-width: 540px) {
+    .hero__stat {
+        padding: 0 var(--sp-12);
+    }
+
+    .hero__stat-value {
+        font-size: var(--fs-24);
+    }
+
+    .hero__stat-label {
+        letter-spacing: 0.04em;
+    }
+}
+
 .hero__narrative {
     font-size: var(--fs-16);
     line-height: var(--lh-body);
     color: var(--color-text-muted);
     max-width: 40rem;
-    margin: 0 auto var(--sp-24);
-}
-
-@media (min-width: 900px) {
-    .hero__narrative {
-        text-align: left;
-        margin-left: 0;
-        margin-right: 0;
-    }
+    margin: 0 0 var(--sp-24);
+    text-align: left;
 }
 
 /* Hero "Read more": paragraphs 2-4 collapse with a grid-rows transition */
@@ -738,61 +761,33 @@ a.hero__cert-badge:hover {
 
 .hero__more {
     margin: calc(-1 * var(--sp-8)) 0 var(--sp-24);
-    text-align: center;
 }
 
-@media (min-width: 900px) {
-    .hero__more {
-        text-align: left;
-    }
-}
-
-.hero__keywords {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--sp-8);
-    justify-content: center;
-    margin-bottom: var(--sp-16);
-}
-
-@media (min-width: 900px) {
-    .hero__keywords {
-        justify-content: flex-start;
-    }
-}
-
+/* Skill chips and cert chips share one alignment: left, at every width */
+.hero__keywords,
 .hero__cert-badges {
     display: flex;
     flex-wrap: wrap;
+    justify-content: flex-start;
     gap: var(--sp-8);
-    margin-bottom: var(--sp-24);
+    max-width: 40rem;
 }
 
-.hero__actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--sp-16);
-    margin-bottom: var(--sp-32);
-    justify-content: center;
+.hero__keywords {
+    margin-bottom: var(--sp-16);
 }
 
-.hero__actions .btn {
-    min-height: 3rem;
-}
-
-@media (min-width: 900px) {
-    .hero__actions {
-        justify-content: flex-start;
-    }
+.hero__cert-badges {
+    margin-bottom: 0;
 }
 
 .social-link {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 2.75rem;
-    height: 2.75rem;
+    width: 3rem;
+    height: 3rem;
+    flex-shrink: 0;
     color: var(--color-heading);
     border: 1.5px solid var(--color-secondary-line);
     border-radius: var(--radius-btn);
@@ -804,12 +799,6 @@ a.hero__cert-badge:hover {
     color: var(--color-bg);
 }
 
-.hero__visual {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
 .hero__profile {
     display: flex;
     align-items: center;
@@ -818,13 +807,21 @@ a.hero__cert-badge:hover {
 
 /* Thin 3px ring in the border colour with a 6px gap */
 .profile-photo {
-    width: clamp(200px, 25vw, 280px);
-    height: clamp(200px, 25vw, 280px);
+    width: 8rem;            /* 128px on phones and tablets */
+    height: 8rem;
     border-radius: 50%;
     object-fit: cover;
-    padding: 6px;
+    padding: 4px;
     background: var(--color-bg);
     border: 3px solid var(--color-border);
+}
+
+@media (min-width: 1024px) {
+    .profile-photo {
+        width: clamp(240px, 22vw, 340px);
+        height: clamp(240px, 22vw, 340px);
+        padding: 6px;
+    }
 }
 
 /* ---------------------------------------------------------------------
@@ -1668,11 +1665,6 @@ a.hero__cert-badge:hover {
 
     .section {
         padding: var(--section-pad) 0;
-    }
-
-    .hero__actions {
-        flex-direction: column;
-        align-items: stretch;
     }
 
     .projects__grid {
