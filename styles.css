@@ -584,6 +584,48 @@ button {
     }
 }
 
+/* Hero "Read more": paragraphs 2-4 collapse with the same grid-rows
+   technique as the Impact "See all initiatives" toggle. */
+.hero__more-wrap {
+    display: grid;
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transition: grid-template-rows 0.35s ease, opacity 0.25s ease;
+}
+
+.hero__more-wrap[aria-hidden="true"] {
+    grid-template-rows: 0fr;
+    opacity: 0;
+}
+
+.hero__more-inner {
+    overflow: hidden;
+    min-height: 0;
+}
+
+.hero__more {
+    margin: calc(-1 * var(--spacing-sm)) 0 var(--spacing-lg);
+    text-align: center;
+}
+
+.hero__more-toggle {
+    padding: 0.35rem 1rem;
+    font-size: 0.9rem;
+}
+
+@media (min-width: 900px) {
+    .hero__more {
+        text-align: left;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero__more-wrap,
+    .hero__more-toggle .impact-toggle__chevron {
+        transition: none;
+    }
+}
+
 /* Keyword pills — replaces the old plain-text specialization line. */
 .hero__keywords {
     display: flex;

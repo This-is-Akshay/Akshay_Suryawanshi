@@ -652,6 +652,19 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
+    // Hero intro "Read more" / "Show less" toggle.
+    var heroMoreToggle = document.getElementById('hero-more-toggle');
+    var heroMore = document.getElementById('hero-more');
+    if (heroMoreToggle && heroMore) {
+        heroMoreToggle.addEventListener('click', function () {
+            var expanded = heroMoreToggle.getAttribute('aria-expanded') === 'true';
+            heroMoreToggle.setAttribute('aria-expanded', String(!expanded));
+            heroMore.setAttribute('aria-hidden', String(expanded));
+            var label = heroMoreToggle.querySelector('.impact-toggle__label');
+            if (label) label.textContent = expanded ? 'Read more' : 'Show less';
+        });
+    }
+
     // Case Study card accordion toggles.
     document.querySelectorAll('.case-study-card__toggle').forEach(function (btn) {
         btn.addEventListener('click', function () {
