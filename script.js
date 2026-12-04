@@ -634,6 +634,10 @@ document.addEventListener('DOMContentLoaded', function() {
     var contactBtn = document.getElementById('download-resume-contact');
     if (contactBtn) contactBtn.addEventListener('click', downloadResume);
 
+    // Profile photo: block the context menu (was an inline handler the CSP blocked)
+    var profilePhoto = document.querySelector('.profile-photo');
+    if (profilePhoto) profilePhoto.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+
     // LinkedIn copy
     var copyLinkedInBtn = document.getElementById('copy-linkedin-btn');
     if (copyLinkedInBtn) copyLinkedInBtn.addEventListener('click', copyLinkedIn);

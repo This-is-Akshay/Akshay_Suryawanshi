@@ -83,6 +83,7 @@
     --container-max: 1200px;
     --container-padding: 1.5rem;
     --section-pad: var(--sp-96);
+    --hero-gap: var(--sp-48);
 }
 
 [data-theme="dark"] {
@@ -528,7 +529,7 @@ a.hero__cert-badge:hover {
 [data-theme="dark"] .sun-icon { display: none; }
 [data-theme="dark"] .moon-icon { display: block; }
 
-@media (max-width: 768px) {
+@media (max-width: 1099px) {
     .nav__toggle {
         display: flex;
     }
@@ -574,11 +575,11 @@ a.hero__cert-badge:hover {
 /* ---------------------------------------------------------------------
    6. Hero
    --------------------------------------------------------------------- */
-.hero {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    padding-top: calc(var(--header-height) + var(--sp-48));
+/* .section.hero outranks the .section padding shorthand at every breakpoint,
+   so the fixed header can never cover the H1 (min. header + 24px). */
+.section.hero {
+    padding-top: calc(var(--header-height) + var(--hero-gap));
+    padding-bottom: var(--section-pad);
     background: var(--color-bg);
 }
 
@@ -631,7 +632,7 @@ a.hero__cert-badge:hover {
     font-size: var(--fs-18);
     color: var(--color-text);
     max-width: 40rem;
-    margin: var(--sp-16) auto var(--sp-24);
+    margin: var(--sp-12) auto var(--sp-24);
 }
 
 @media (min-width: 900px) {
@@ -774,6 +775,10 @@ a.hero__cert-badge:hover {
     gap: var(--sp-16);
     margin-bottom: var(--sp-32);
     justify-content: center;
+}
+
+.hero__actions .btn {
+    min-height: 3rem;
 }
 
 @media (min-width: 900px) {
@@ -1530,6 +1535,18 @@ a.hero__cert-badge:hover {
     font-weight: var(--fw-semibold);
 }
 
+@media (max-width: 768px) {
+    .footer {
+        /* room for the 48px back-to-top button + its 16px offset */
+        padding-bottom: calc(3rem + var(--sp-16) + var(--sp-24));
+    }
+
+    .back-to-top {
+        right: var(--sp-16);
+        bottom: var(--sp-16);
+    }
+}
+
 .back-to-top {
     position: fixed;
     bottom: var(--sp-32);
@@ -1638,6 +1655,7 @@ a.hero__cert-badge:hover {
 @media (max-width: 1023px) {
     :root {
         --section-pad: var(--sp-64);
+        --hero-gap: var(--sp-32);
     }
 }
 
@@ -1645,6 +1663,7 @@ a.hero__cert-badge:hover {
     :root {
         --container-padding: 1rem;
         --section-pad: var(--sp-48);
+        --hero-gap: var(--sp-24);
     }
 
     .section {
