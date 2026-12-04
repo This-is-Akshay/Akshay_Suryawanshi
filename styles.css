@@ -235,8 +235,7 @@ button {
 .project-card__domain,
 .tag,
 .ownership-badge,
-.timeline__location,
-.metric-badge {
+.timeline__location {
     display: inline-flex;
     align-items: center;
     gap: var(--sp-4);
@@ -370,7 +369,9 @@ a.hero__cert-badge:hover {
 }
 
 /* ---------------------------------------------------------------------
-   4. Layout
+   4. Layout, section rhythm and section headers
+   Headers: accent rule, H2, muted subtitle. Left-aligned from 641px,
+   centred only on phones. Body copy is always left-aligned.
    --------------------------------------------------------------------- */
 .container {
     width: 100%;
@@ -383,22 +384,56 @@ a.hero__cert-badge:hover {
     padding: var(--section-pad) 0;
 }
 
+/* Alternate white / tint so the page has rhythm (hero is section 1) */
+main > section:nth-of-type(even) {
+    background: var(--color-bg-tint);
+}
+
 .section__title {
     font-size: var(--fs-h2);
-    text-align: center;
-    margin-bottom: var(--sp-8);
+    text-align: left;
+    margin-bottom: var(--sp-12);
+}
+
+/* Eyebrow: a short accent rule above every section heading */
+.section__title::before {
+    content: '';
+    display: block;
+    width: 2.5rem;
+    height: 3px;
+    margin-bottom: var(--sp-16);
+    background: var(--color-accent);
+    border-radius: 2px;
 }
 
 .section__subtitle {
     font-size: var(--fs-18);
     color: var(--color-text-muted);
-    text-align: center;
+    text-align: left;
     max-width: 40rem;
-    margin: 0 auto var(--sp-48);
+    margin: 0 0 var(--sp-48);
 }
 
 .text-highlight {
     color: var(--color-accent);
+}
+
+@media (max-width: 640px) {
+    .section__title,
+    .section__subtitle {
+        text-align: center;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .section__title::before {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .section__subtitle {
+        margin-bottom: var(--sp-32);
+    }
 }
 
 /* ---------------------------------------------------------------------
@@ -874,7 +909,6 @@ a.hero__cert-badge:hover {
 
 .impact-more {
     margin-top: var(--sp-24);
-    text-align: center;
 }
 
 .impact-extras-wrap {
@@ -898,18 +932,33 @@ a.hero__cert-badge:hover {
 }
 
 /* ---------------------------------------------------------------------
-   8. Case studies
+   8. Case studies: first card featured full-width, then a 2x2 grid
    --------------------------------------------------------------------- */
 .case-studies__grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
-    gap: var(--sp-16);
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--sp-24);
+    /* an expanded card grows in place without stretching its row sibling */
     align-items: start;
 }
 
-@media (max-width: 700px) {
+@media (min-width: 768px) {
     .case-studies__grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .case-study-card:first-child {
+        grid-column: 1 / -1;
+        padding: var(--sp-32) var(--sp-40);
+    }
+
+    .case-study-card:first-child .case-study-card__title {
+        font-size: var(--fs-24);
+    }
+
+    .case-study-card:first-child .case-study-card__summary {
+        font-size: var(--fs-18);
+        max-width: 48rem;
     }
 }
 
@@ -966,46 +1015,57 @@ a.hero__cert-badge:hover {
 }
 
 /* ---------------------------------------------------------------------
-   9. Core domains (highlight cards)
+   9. Core domains (7 cards)
+   >=1024px: 4 + 3 with the last row centred.
+   769-1023px: first card featured full-width + 2 columns (no orphan).
+   <=768px: single column of expand/collapse items (see P4 rules).
    --------------------------------------------------------------------- */
 .highlights__grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: var(--sp-24);
-}
-
-#domains .highlights__grid {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-}
-
-#domains .highlight-card {
-    flex: 1 1 280px;
-    max-width: 340px;
-}
-
-@media (max-width: 540px) {
-    #domains .highlight-card {
-        max-width: 100%;
-    }
+    gap: var(--sp-24);
 }
 
 .highlight-card {
+    flex: 1 1 100%;
+    min-width: 0;
     padding: var(--sp-32);
-    text-align: center;
+    text-align: left;
+}
+
+@media (min-width: 769px) and (max-width: 1023px) {
+    .highlight-card {
+        flex: 0 1 calc((100% - var(--sp-24)) / 2);
+    }
+
+    .highlight-card:first-child {
+        flex-basis: 100%;
+    }
+}
+
+@media (min-width: 1024px) {
+    .highlight-card {
+        flex: 0 1 calc((100% - 3 * var(--sp-24)) / 4);
+        padding: var(--sp-24);
+    }
 }
 
 .highlight-card__icon {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 3.5rem;
-    height: 3.5rem;
-    margin: 0 auto var(--sp-16);
+    width: 3rem;
+    height: 3rem;
+    margin: 0 0 var(--sp-16);
     color: var(--color-accent);
     background: var(--color-accent-soft);
     border-radius: var(--radius-card);
+}
+
+.highlight-card__icon svg {
+    width: 24px;
+    height: 24px;
 }
 
 .highlight-card__title {
@@ -1025,7 +1085,7 @@ a.hero__cert-badge:hover {
 .projects__filters {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
+    justify-content: flex-start;
     gap: var(--sp-8);
     margin-bottom: var(--sp-48);
 }
@@ -1076,8 +1136,14 @@ a.hero__cert-badge:hover {
 
 .projects__grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
     gap: var(--sp-24);
+}
+
+@media (max-width: 640px) {
+    .projects__filters {
+        justify-content: center;
+    }
 }
 
 .project-card {
@@ -1119,15 +1185,47 @@ a.hero__cert-badge:hover {
     margin-bottom: var(--sp-8);
 }
 
+/* Metrics: same treatment as the hero stat strip */
 .project-card__metrics {
     display: flex;
-    flex-wrap: wrap;
-    gap: var(--sp-8);
     margin-bottom: var(--sp-16);
+    padding: var(--sp-12) 0;
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.metric-badge {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--sp-4);
+    padding: 0 var(--sp-12);
+    font-size: var(--fs-12);
+    font-weight: var(--fw-semibold);
+    line-height: 1.35;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--color-text-muted);
+}
+
+.metric-badge:first-child {
+    padding-left: 0;
+}
+
+.metric-badge + .metric-badge {
+    border-left: 1px solid var(--color-border);
 }
 
 .metric-badge strong {
-    font-weight: var(--fw-semibold);
+    font-family: var(--font-heading);
+    font-size: var(--fs-24);
+    font-weight: var(--fw-heading);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: var(--ls-heading);
+    line-height: 1.1;
+    text-transform: none;
+    color: var(--color-accent);
 }
 
 .project-card__summary {
@@ -1176,7 +1274,7 @@ a.hero__cert-badge:hover {
    --------------------------------------------------------------------- */
 .leadership__prose {
     max-width: 52rem;
-    margin: 0 auto;
+    margin: 0;
     display: flex;
     flex-direction: column;
     gap: var(--sp-32);
@@ -1202,8 +1300,8 @@ a.hero__cert-badge:hover {
    --------------------------------------------------------------------- */
 .experience__intro {
     max-width: 48rem;
-    margin: 0 auto var(--sp-32);
-    text-align: center;
+    margin: 0 0 var(--sp-40);
+    text-align: left;
     font-size: var(--fs-18);
     color: var(--color-text-muted);
 }
@@ -1212,10 +1310,11 @@ a.hero__cert-badge:hover {
     color: var(--color-text);
 }
 
+/* Thin neutral line with small accent dots */
 .timeline {
     position: relative;
     max-width: 56rem;
-    margin: 0 auto;
+    margin: 0;
     padding-left: var(--sp-32);
 }
 
@@ -1225,7 +1324,7 @@ a.hero__cert-badge:hover {
     left: 0;
     top: 0;
     bottom: 0;
-    width: 2px;
+    width: 1px;
     background: var(--color-border);
 }
 
@@ -1240,50 +1339,58 @@ a.hero__cert-badge:hover {
 
 .timeline__marker {
     position: absolute;
-    left: calc(-1 * var(--sp-32) - 5px);
-    top: var(--sp-32);
-    width: 12px;
-    height: 12px;
+    left: calc(-1 * var(--sp-32) - 4px);
+    top: calc(var(--sp-32) + 0.5rem);
+    width: 9px;
+    height: 9px;
     background: var(--color-accent);
-    border: 2px solid var(--color-bg);
     border-radius: 50%;
+    box-shadow: 0 0 0 3px var(--color-bg);
 }
 
 .timeline__content {
     padding: var(--sp-32);
 }
 
-.timeline__header {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: var(--sp-8);
+/* Header: title (+ muted note) -> company + location -> date */
+.timeline__title {
+    font-size: var(--fs-24);
     margin-bottom: var(--sp-8);
 }
 
-.timeline__date {
-    font-size: var(--fs-14);
-    font-weight: var(--fw-semibold);
-    font-variant-numeric: tabular-nums;
+.timeline__title-note {
+    font-family: var(--font-body);
+    font-size: var(--fs-16);
+    font-weight: var(--fw-regular);
+    letter-spacing: 0;
     color: var(--color-text-muted);
 }
 
+.timeline__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sp-8);
+    margin-bottom: var(--sp-4);
+}
+
 .timeline__company {
-    font-size: var(--fs-14);
+    font-size: var(--fs-16);
     font-weight: var(--fw-semibold);
     color: var(--color-text);
 }
 
-.timeline__title {
-    font-size: var(--fs-24);
-    margin-bottom: var(--sp-4);
+.timeline__date {
+    font-size: var(--fs-14);
+    font-variant-numeric: tabular-nums;
+    color: var(--color-text-muted);
+    margin-bottom: var(--sp-16);
 }
 
 .timeline__subtitle {
-    font-size: var(--fs-16);
+    font-size: var(--fs-14);
     color: var(--color-text-muted);
-    margin-bottom: var(--sp-16);
+    margin: calc(-1 * var(--sp-12)) 0 var(--sp-16);
 }
 
 .timeline__ownership {
@@ -1338,34 +1445,42 @@ a.hero__cert-badge:hover {
 }
 
 /* ---------------------------------------------------------------------
-   13. Certifications
+   13. Certifications: 2 per row on phones, 3 + 3 from 640px,
+   6 in one row from 1600px. Equal heights; dates + Verify sit at the bottom.
    --------------------------------------------------------------------- */
 .certifications__grid {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: var(--sp-24);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-16);
+}
+
+@media (min-width: 640px) {
+    .certifications__grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--sp-24);
+    }
+}
+
+@media (min-width: 1600px) {
+    .certifications__grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
 }
 
 .cert-card {
     position: relative;
-    flex: 1 1 220px;
-    max-width: 240px;
-    padding: var(--sp-32) var(--sp-24);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+    padding: var(--sp-32) var(--sp-24) var(--sp-24);
     text-align: center;
-    overflow: hidden;
-}
-
-@media (max-width: 480px) {
-    .cert-card {
-        max-width: 100%;
-    }
 }
 
 .cert-card__ribbon {
     position: absolute;
-    top: var(--sp-16);
-    right: var(--sp-16);
+    top: var(--sp-12);
+    right: var(--sp-12);
     padding: var(--sp-4) var(--sp-8);
     font-size: var(--fs-12);
     font-weight: var(--fw-semibold);
@@ -1407,13 +1522,15 @@ a.hero__cert-badge:hover {
 .cert-card__description {
     font-size: var(--fs-14);
     color: var(--color-text-muted);
+    margin-bottom: var(--sp-12);
 }
 
 .cert-card__dates {
+    align-self: stretch;
     font-size: var(--fs-12);
     font-variant-numeric: tabular-nums;
     color: var(--color-text-muted);
-    margin-top: var(--sp-12);
+    margin-top: auto;           /* pin dates + Verify to the card bottom */
     padding-top: var(--sp-12);
     border-top: 1px solid var(--color-border);
 }
@@ -1422,7 +1539,7 @@ a.hero__cert-badge:hover {
     display: inline-flex;
     align-items: center;
     gap: var(--sp-4);
-    margin-top: var(--sp-16);
+    margin-top: var(--sp-12);
     padding: var(--sp-8) var(--sp-12);
     font-size: var(--fs-14);
     font-weight: var(--fw-semibold);
@@ -1437,12 +1554,32 @@ a.hero__cert-badge:hover {
     text-underline-offset: 3px;
 }
 
+@media (max-width: 639px) {
+    .cert-card {
+        padding: var(--sp-40) var(--sp-12) var(--sp-16);
+    }
+
+    .cert-card__badge {
+        width: 4.5rem;
+        height: 4.5rem;
+    }
+
+    .cert-card__title {
+        font-size: var(--fs-16);
+    }
+
+    .cert-card__ribbon {
+        top: var(--sp-8);
+        right: var(--sp-8);
+    }
+}
+
 /* ---------------------------------------------------------------------
    14. Contact
    --------------------------------------------------------------------- */
 .contact__grid {
     display: flex;
-    justify-content: center;
+    justify-content: flex-start;
 }
 
 .contact__info {
