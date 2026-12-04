@@ -301,11 +301,11 @@ button {
     color: var(--cred-icon);
 }
 
-/* external-link icon: space reserved, shown on hover/focus (always on touch) */
+/* external-link icon: always shown at ~60%, full strength on hover/focus */
 .hero__cert-ext {
     flex-shrink: 0;
     color: var(--color-accent);
-    opacity: 0;
+    opacity: 0.65;            /* ~60%, kept at 3:1 non-text contrast */
     transition: opacity var(--dur-fast) var(--ease-out);
 }
 
@@ -318,12 +318,6 @@ a.hero__cert-badge:focus-visible {
 a.hero__cert-badge:hover .hero__cert-ext,
 a.hero__cert-badge:focus-visible .hero__cert-ext {
     opacity: 1;
-}
-
-@media (hover: none) {
-    .hero__cert-ext {
-        opacity: 1;
-    }
 }
 
 /* (c) Status: subtle outline */
@@ -931,15 +925,9 @@ main > section:nth-of-type(even) {
     font-size: var(--fs-16);
     line-height: var(--lh-body);
     color: var(--color-text-muted);
-    max-width: 40rem;
+    max-width: 75ch;          /* comfortable line length; chip rows stay full width */
     margin: 0 0 var(--sp-24);
     text-align: left;
-}
-
-@media (min-width: 1024px) {
-    .hero__details .hero__narrative {
-        max-width: none;
-    }
 }
 
 /* Hero "Read more": paragraphs 2-4 collapse with a grid-rows transition */
@@ -1111,8 +1099,8 @@ main > section:nth-of-type(even) {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
     gap: var(--sp-24);
-    /* an expanded card grows in place without stretching its row sibling */
-    align-items: start;
+    /* cards in a row share one height; the button sits at the bottom */
+    align-items: stretch;
 }
 
 @media (min-width: 768px) {
@@ -1138,29 +1126,32 @@ main > section:nth-of-type(even) {
     .case-study-card:first-child {
         display: grid;
         grid-template-columns: minmax(0, 65%) minmax(0, 1fr);
+        grid-template-rows: auto auto;   /* its own rows, not the shared subgrid */
         column-gap: var(--sp-32);
+        row-gap: 0;
         align-items: center;
     }
 
-    .case-study-card:first-child > .case-study-card__header,
-    .case-study-card:first-child > .case-study-card__title,
-    .case-study-card:first-child > .case-study-card__summary {
+    .case-study-card:first-child > .case-study-card__body {
         grid-column: 1;
+        grid-row: 1;
     }
 
-    .case-study-card:first-child > .case-study-card__summary {
+    .case-study-card:first-child .case-study-card__summary {
         margin-bottom: 0;
     }
 
     .case-study-card:first-child > .case-study-card__toggle {
         grid-column: 2;
-        grid-row: 1 / span 3;
+        grid-row: 1;
+        margin-top: 0;
         justify-self: end;
         align-self: center;
     }
 
     .case-study-card:first-child > .case-study-card__details {
         grid-column: 1 / -1;
+        grid-row: 2;
         margin-top: var(--sp-24);
     }
 
@@ -1207,6 +1198,67 @@ main > section:nth-of-type(even) {
 
 .case-study-card__toggle {
     align-self: flex-start;
+    margin-top: auto;         /* flex fallback: pin to the bottom of a stretched card */
+}
+
+/* >=768px (2 columns, featured card on its own row): with subgrid each card
+   in a pair spans two shared rows (text | button), so both buttons line up
+   at the bottom. An open card takes a third row for its details while its
+   row sibling keeps its collapsed height; the next pair starts below it. */
+@supports (grid-template-rows: subgrid) {
+    @media (min-width: 768px) {
+        .case-study-card:not(:first-child) {
+            display: grid;
+            grid-template-rows: subgrid;
+            grid-row: 2 / span 2;
+            row-gap: 0;
+            justify-items: start;
+        }
+
+        .case-study-card:nth-child(2n) { grid-column: 1; }
+        .case-study-card:nth-child(2n+1):not(:first-child) { grid-column: 2; }
+        .case-study-card:nth-child(n+4) { grid-row: 4 / span 2; }
+
+        .case-study-card:not(:first-child) > .case-study-card__body,
+        .case-study-card:not(:first-child) > .case-study-card__details {
+            justify-self: stretch;
+        }
+
+        /* top of the button row: the card's bottom padding sits in the last
+           row, which for an open card is the details row */
+        .case-study-card:not(:first-child) > .case-study-card__toggle {
+            align-self: start;
+            margin-top: 0;
+        }
+
+        /* an open card spans its details row too */
+        .case-study-card:nth-child(-n+3):not(:first-child):has(> .case-study-card__details:not([hidden])) {
+            grid-row: 2 / span 3;
+        }
+
+        .case-study-card:nth-child(n+4):has(> .case-study-card__details:not([hidden])) {
+            grid-row-end: span 3;
+        }
+
+        /* the shared button row also holds a closed row-mate's bottom padding
+           (24px + 1px border) plus half the 24px grid gap at the row line;
+           pull the open card's details up by that much */
+        .case-studies__grid:has(> .case-study-card:nth-child(3) > .case-study-card__details[hidden]) > .case-study-card:nth-child(2) > .case-study-card__details,
+        .case-studies__grid:has(> .case-study-card:nth-child(2) > .case-study-card__details[hidden]) > .case-study-card:nth-child(3) > .case-study-card__details,
+        .case-studies__grid:has(> .case-study-card:nth-child(5) > .case-study-card__details[hidden]) > .case-study-card:nth-child(4) > .case-study-card__details,
+        .case-studies__grid:has(> .case-study-card:nth-child(4) > .case-study-card__details[hidden]) > .case-study-card:nth-child(5) > .case-study-card__details {
+            margin-top: calc(var(--sp-16) - var(--sp-24) - 1px - var(--sp-12));
+        }
+
+        /* first pair has an open card: the second pair moves down one row */
+        .case-studies__grid:has(> .case-study-card:nth-child(-n+3):not(:first-child) > .case-study-card__details:not([hidden])) > .case-study-card:nth-child(n+4) {
+            grid-row-start: 5;
+        }
+
+        .case-study-card:first-child {
+            grid-row: 1;
+        }
+    }
 }
 
 .case-study-card__details {
