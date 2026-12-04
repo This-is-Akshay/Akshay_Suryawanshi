@@ -14,3 +14,6 @@ __pycache__/
 
 # Claude Code local config (user-specific, do not commit)
 .claude/
+
+# Local UI review screenshots and test tooling (not shipped)
+ui-review/

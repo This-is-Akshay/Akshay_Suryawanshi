@@ -6,10 +6,9 @@
     
     <!-- Security Headers -->
     <meta http-equiv="X-Content-Type-Options" content="nosniff">
-    <meta http-equiv="X-Frame-Options" content="SAMEORIGIN">
     <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta http-equiv="Permissions-Policy" content="geolocation=(), microphone=(), camera=()">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-R9cosseBeJwt3kUzLcgsFaUdFkfQnIzObAGvjYHlc6I='; style-src 'self' 'unsafe-inline' fonts.googleapis.com; img-src 'self' data:; font-src 'self' fonts.gstatic.com; connect-src 'self'; frame-ancestors 'self'; object-src blob:;">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-R9cosseBeJwt3kUzLcgsFaUdFkfQnIzObAGvjYHlc6I='; style-src 'self' 'unsafe-inline' fonts.googleapis.com; img-src 'self' data:; font-src 'self' fonts.gstatic.com; connect-src 'self'; object-src blob:;">
     
     <!-- SEO & Meta -->
     <meta name="description" content="Akshay Suryawanshi - Information Security Lead owning the complete security program for a 3,000+ employee business unit across the US, EU, Australia, and New Zealand. 9+ years across cloud, infrastructure, and cybersecurity. Multi-cloud security (AWS, Azure, OCI) spanning cloud security, security architecture, incident response, threat modeling, AppSec, Zero Trust, vulnerability management, AI security, and GRC.">
@@ -33,12 +32,12 @@
     
     <title>Akshay Suryawanshi | Information Security Lead</title>
 
-    <!-- Inter (primary font) from Google Fonts. CSP allows fonts.googleapis.com (CSS) + fonts.gstatic.com (font files). -->
+    <!-- Manrope (headings) + Inter (body) in one Google Fonts request. CSP allows fonts.googleapis.com (CSS) + fonts.gstatic.com (font files). -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="styles.css?v=20261204b">
+    <link rel="stylesheet" href="styles.css?v=20261204e">
     <!-- JSON-LD Person schema for SEO. CSP-allowed via sha256 hash above. -->
     <script type="application/ld+json">
     {
@@ -80,14 +79,6 @@
                 <span class="logo-text">AS</span>
             </a>
             
-            <button class="nav__toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
-                <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <line x1="3" y1="6" x2="21" y2="6"></line>
-                    <line x1="3" y1="12" x2="21" y2="12"></line>
-                    <line x1="3" y1="18" x2="21" y2="18"></line>
-                </svg>
-            </button>
-            
             <div class="nav__menu" id="nav-menu">
                 <ul class="nav__list">
                     <li class="nav__item"><a href="#home" class="nav__link">Home</a></li>
@@ -100,6 +91,15 @@
                     <li class="nav__item"><a href="#certifications" class="nav__link">Certifications</a></li>
                     <li class="nav__item"><a href="#contact" class="nav__link">Contact</a></li>
                 </ul>
+
+                <button type="button" class="btn btn--primary nav__cv" id="download-resume-menu">
+                    <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    Download CV
+                </button>
                 
                 <button class="nav__close" id="nav-close" aria-label="Close navigation menu">
                     <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -125,6 +125,14 @@
                     <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
                 </svg>
             </button>
+            
+            <button class="nav__toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-menu">
+                <svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
         </nav>
     </header>
 
@@ -132,11 +140,27 @@
         <!-- Hero Section -->
         <section class="hero section" id="home">
             <div class="container hero__container">
-                <div class="hero__content reveal">
-                    <h1 class="hero__title">Akshay Suryawanshi</h1>
+                <div class="hero__intro reveal">
+                    <h1 class="hero__title">Akshay <span class="hero__title-last">Suryawanshi</span></h1>
                     <p class="hero__role">Information Security Lead</p>
 
                     <p class="hero__one-liner">Owning the complete security program for a global enterprise.</p>
+
+                    <div class="hero__actions">
+                        <button id="download-resume-hero" class="btn btn--primary" aria-label="Download CV">
+                            <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="7 10 12 15 17 10"></polyline>
+                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                            </svg>
+                            Download CV
+                        </button>
+                        <a href="https://www.linkedin.com/in/akshay-suryawanshi/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn Profile">
+                            <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                            </svg>
+                        </a>
+                    </div>
 
                     <div class="hero__stats" role="list" aria-label="Program scope">
                         <div class="hero__stat" role="listitem">
@@ -153,7 +177,15 @@
                             <span class="hero__stat-label">Years experience</span>
                         </div>
                     </div>
+                </div>
 
+                <div class="hero__visual reveal">
+                    <div class="hero__profile">
+                        <img src="./images/profile.jpg" draggable="false" alt="Akshay Suryawanshi - Information Security Lead" class="profile-photo" loading="eager" decoding="async" width="800" height="800">
+                    </div>
+                </div>
+
+                <div class="hero__details reveal">
                     <p class="hero__narrative">Lead Information Security Engineer (Team Lead) with 9+ years across infrastructure, cloud and cybersecurity. I own the end-to-end information security program for National Pen (pens.com), a Cimpress business unit with 3,000+ employees across the US, Europe, Australia and New Zealand. My scope spans security architecture, threat modeling (STRIDE, LINDDUN), cloud security (AWS, Azure, OCI), application security and SSDLC, vulnerability management, security operations, incident response, threat intelligence, IAM, AI security and GRC (ISO 27001, SOC 2, NIST CSF, SOX, PCI DSS, GDPR, CCPA). I set the security roadmap with the Senior Leadership Team and hold approval authority over new solutions, architectures and vendors from a security standpoint.</p>
 
                     <div class="hero__more-wrap" id="hero-more" aria-hidden="true">
@@ -173,7 +205,9 @@
                         </button>
                     </div>
 
-                    <div class="hero__keywords" aria-label="Specialization">
+                    <div class="hero__groups">
+                    <p class="hero__group-label" id="hero-expertise-label">Expertise</p>
+                    <div class="hero__keywords" role="group" aria-labelledby="hero-expertise-label">
                         <span class="hero__keyword">Cloud Security</span>
                         <span class="hero__keyword">Security Architecture</span>
                         <span class="hero__keyword">Incident Response</span>
@@ -185,35 +219,15 @@
                         <span class="hero__keyword">GRC</span>
                     </div>
 
-                    <div class="hero__cert-badges">
-                        <a href="https://www.credly.com/badges/d8f10894-a087-4cae-a167-939609fe21f0/linked_in_profile" target="_blank" rel="noopener noreferrer" class="hero__cert-badge hero__cert-badge--cism" aria-label="Verify CISM certification on Credly">CISM</a>
-                        <span class="hero__cert-badge hero__cert-badge--aws">AWS Security &ndash; Specialty</span>
-                        <a href="https://www.credly.com/badges/1cd895f3-62e9-405c-a717-6e89eba170dd/linked_in_profile" target="_blank" rel="noopener noreferrer" class="hero__cert-badge hero__cert-badge--comptia" aria-label="Verify CompTIA Security+ certification on Credly">CompTIA Security+</a>
-                        <a href="https://www.credly.com/badges/20a8203a-1a43-46c0-b390-f5ef16a80dae/linked_in_profile" target="_blank" rel="noopener noreferrer" class="hero__cert-badge hero__cert-badge--aws" aria-label="Verify AWS Solutions Architect Associate on Credly">AWS Solutions Architect Associate</a>
-                        <a href="https://www.credly.com/badges/d0ab187c-af81-4b24-80cc-fa2df170be8e/linked_in_profile" target="_blank" rel="noopener noreferrer" class="hero__cert-badge hero__cert-badge--aws" aria-label="Verify AWS AI Practitioner on Credly">AWS AI Practitioner</a>
-                        <a href="https://learn.microsoft.com/en-us/users/akshaysuryawanshi-7249/credentials/28869464516044ff?ref=https%3A%2F%2Fwww.linkedin.com%2F" target="_blank" rel="noopener noreferrer" class="hero__cert-badge hero__cert-badge--az500" aria-label="Verify Azure Security Engineer (AZ-500) on Microsoft Learn">AZ-500</a>
+                    <p class="hero__group-label" id="hero-certs-label">Certifications</p>
+                    <div class="hero__cert-badges" role="group" aria-labelledby="hero-certs-label">
+                        <a href="https://www.credly.com/badges/d8f10894-a087-4cae-a167-939609fe21f0/linked_in_profile" target="_blank" rel="noopener noreferrer" class="hero__cert-badge hero__cert-badge--cism" aria-label="Verify CISM certification on Credly"><svg class="hero__cert-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg><span>CISM</span><svg class="hero__cert-ext" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
+                        <a href="https://www.credly.com/badges/edba740d-bd36-4cbf-8906-950e698b509b/linked_in_profile" target="_blank" rel="noopener noreferrer" class="hero__cert-badge hero__cert-badge--aws" aria-label="Verify AWS Security &ndash; Specialty certification on Credly"><svg class="hero__cert-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg><span>AWS Security &ndash; Specialty</span><svg class="hero__cert-ext" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
+                        <a href="https://www.credly.com/badges/1cd895f3-62e9-405c-a717-6e89eba170dd/linked_in_profile" target="_blank" rel="noopener noreferrer" class="hero__cert-badge hero__cert-badge--comptia" aria-label="Verify CompTIA Security+ certification on Credly"><svg class="hero__cert-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg><span>CompTIA Security+</span><svg class="hero__cert-ext" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
+                        <a href="https://www.credly.com/badges/20a8203a-1a43-46c0-b390-f5ef16a80dae/linked_in_profile" target="_blank" rel="noopener noreferrer" class="hero__cert-badge hero__cert-badge--aws" aria-label="Verify AWS Solutions Architect Associate on Credly"><svg class="hero__cert-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg><span>AWS Solutions Architect Associate</span><svg class="hero__cert-ext" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
+                        <a href="https://www.credly.com/badges/d0ab187c-af81-4b24-80cc-fa2df170be8e/linked_in_profile" target="_blank" rel="noopener noreferrer" class="hero__cert-badge hero__cert-badge--aws" aria-label="Verify AWS AI Practitioner on Credly"><svg class="hero__cert-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg><span>AWS AI Practitioner</span><svg class="hero__cert-ext" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
+                        <a href="https://learn.microsoft.com/en-us/users/akshaysuryawanshi-7249/credentials/28869464516044ff?ref=https%3A%2F%2Fwww.linkedin.com%2F" target="_blank" rel="noopener noreferrer" class="hero__cert-badge hero__cert-badge--az500" aria-label="Verify Azure Security Engineer (AZ-500) on Microsoft Learn"><svg class="hero__cert-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg><span>AZ-500</span><svg class="hero__cert-ext" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
                     </div>
-
-                    <div class="hero__actions">
-                        <button id="download-resume-hero" class="btn btn--primary" aria-label="Download CV">
-                            <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                                <polyline points="7 10 12 15 17 10"></polyline>
-                                <line x1="12" y1="15" x2="12" y2="3"></line>
-                            </svg>
-                            Download CV
-                        </button>
-                        <a href="https://www.linkedin.com/in/akshay-suryawanshi/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn Profile">
-                            <svg class="icon" width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-                                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-                            </svg>
-                        </a>
-                    </div>
-                </div>
-
-                <div class="hero__visual reveal">
-                    <div class="hero__profile">
-                        <img src="./images/profile.jpg" oncontextmenu="return false;" draggable="false" alt="Akshay Suryawanshi - Information Security Lead" class="profile-photo" loading="eager" decoding="async" width="800" height="800">
                     </div>
                 </div>
             </div>
@@ -230,31 +244,31 @@
                         <span class="impact-item__icon" aria-hidden="true">
                             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
                         </span>
-                        <p>Led <strong>6 P1 security incidents</strong> end-to-end in FY2025-26 &mdash; including a third-party supply-chain compromise and an enterprise cloud environment breach &mdash; coordinating response across the business unit and Cimpress Group Security</p>
+                        <p>Led <strong><span class="impact-num">6</span> P1 security incidents</strong> end-to-end in FY2025-26 &mdash; including a third-party supply-chain compromise and an enterprise cloud environment breach &mdash; coordinating response across the business unit and Cimpress Group Security</p>
                     </li>
                     <li class="impact-item">
                         <span class="impact-item__icon" aria-hidden="true">
                             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
                         </span>
-                        <p>Contributed to a <strong>NIST CSF 2.0 assessment score of 81.82%</strong> against a 62.24% Cimpress average &mdash; the highest of all Cimpress business units in the Govern, Protect, and Respond functions</p>
+                        <p>Contributed to a <strong>NIST CSF 2.0 assessment score of <span class="impact-num">81.82%</span></strong> against a 62.24% Cimpress average &mdash; the highest of all Cimpress business units in the Govern, Protect, and Respond functions</p>
                     </li>
                     <li class="impact-item">
                         <span class="impact-item__icon" aria-hidden="true">
                             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline><polyline points="17 6 23 6 23 12"></polyline></svg>
                         </span>
-                        <p>Raised <strong>Microsoft 365 Defender Secure Score from 47% to 96%</strong>, Orca cloud security posture from 66% to 82%, and Azure security posture to 95% through weekly posture reviews with engineering teams</p>
+                        <p>Raised <strong>Microsoft 365 Defender Secure Score from <span class="impact-num">47%</span> to <span class="impact-num">96%</span></strong>, Orca cloud security posture from 66% to 82%, and Azure security posture to 95% through weekly posture reviews with engineering teams</p>
                     </li>
                     <li class="impact-item">
                         <span class="impact-item__icon" aria-hidden="true">
                             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
                         </span>
-                        <p>Reduced phishing click-through rates by <strong>65%</strong> through a structured awareness program and monthly phishing simulations covering <strong>3,000+ employees</strong> across the US, Europe, Australia, and New Zealand</p>
+                        <p>Reduced phishing click-through rates by <strong><span class="impact-num">65%</span></strong> through a structured awareness program and monthly phishing simulations covering <strong><span class="impact-num">3,000+</span> employees</strong> across the US, Europe, Australia, and New Zealand</p>
                     </li>
                     <li class="impact-item">
                         <span class="impact-item__icon" aria-hidden="true">
                             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line><line x1="20" y1="9" x2="23" y2="9"></line><line x1="20" y1="14" x2="23" y2="14"></line><line x1="1" y1="9" x2="4" y2="9"></line><line x1="1" y1="14" x2="4" y2="14"></line></svg>
                         </span>
-                        <p>Built an <strong>AI-driven L1 SOC triage workflow</strong> processing 200+ daily alerts and cutting manual investigation workload by ~50% &mdash; now leading its rebuild on <strong>n8n</strong> to extend it to L2 analysis</p>
+                        <p>Built an <strong>AI-driven L1 SOC triage workflow</strong> processing <span class="impact-num">200+</span> daily alerts and cutting manual investigation workload by <span class="impact-num">~50%</span> &mdash; now leading its rebuild on <strong>n8n</strong> to extend it to L2 analysis</p>
                     </li>
                     <li class="impact-item">
                         <span class="impact-item__icon" aria-hidden="true">
@@ -295,7 +309,7 @@
                             <span class="impact-item__icon" aria-hidden="true">
                                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
                             </span>
-                            <p>Run the <strong>AppSec / SSDLC program</strong> end-to-end &mdash; drove Snyk developer security training to <strong>98% completion</strong> and personally triage SCA and SAST findings with development teams. Hands-on engineering work, not just tool ownership</p>
+                            <p>Run the <strong>AppSec / SSDLC program</strong> end-to-end &mdash; drove Snyk developer security training to <strong><span class="impact-num">98%</span> completion</strong> and personally triage SCA and SAST findings with development teams. Hands-on engineering work, not just tool ownership</p>
                         </li>
                         <li class="impact-item">
                             <span class="impact-item__icon" aria-hidden="true">
@@ -378,13 +392,15 @@
                 <div class="case-studies__grid">
                     <!-- Case Study 1: Incident Response -->
                     <article class="case-study-card reveal">
-                        <div class="case-study-card__header">
-                            <span class="case-study-card__tag">Incident Response</span>
-                            <span class="case-study-card__tag">DFIR</span>
-                            <span class="case-study-card__tag">SOC</span>
+                        <div class="case-study-card__body">
+                            <div class="case-study-card__header">
+                                <span class="case-study-card__tag">Incident Response</span>
+                                <span class="case-study-card__tag">DFIR</span>
+                                <span class="case-study-card__tag">SOC</span>
+                            </div>
+                            <h3 class="case-study-card__title">Incident Response &mdash; Enterprise Supply-Chain Attack</h3>
+                            <p class="case-study-card__summary">Led end-to-end response to a third-party supply-chain compromise affecting enterprise infrastructure.</p>
                         </div>
-                        <h3 class="case-study-card__title">Incident Response &mdash; Enterprise Supply-Chain Attack</h3>
-                        <p class="case-study-card__summary">Led end-to-end response to a third-party supply-chain compromise affecting enterprise infrastructure.</p>
                         <button class="case-study-card__toggle" aria-expanded="false" aria-controls="case-study-1-details">
                             <span>Read case study</span>
                             <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
@@ -407,13 +423,15 @@
 
                     <!-- Case Study 2: AI Governance -->
                     <article class="case-study-card reveal">
-                        <div class="case-study-card__header">
-                            <span class="case-study-card__tag">AI Security</span>
-                            <span class="case-study-card__tag">GRC</span>
-                            <span class="case-study-card__tag">Policy</span>
+                        <div class="case-study-card__body">
+                            <div class="case-study-card__header">
+                                <span class="case-study-card__tag">AI Security</span>
+                                <span class="case-study-card__tag">GRC</span>
+                                <span class="case-study-card__tag">Policy</span>
+                            </div>
+                            <h3 class="case-study-card__title">AI Governance &mdash; Enterprise AI Usage &amp; Governance Policy</h3>
+                            <p class="case-study-card__summary">Authored the organization's first AI governance policy &mdash; aligning with NIST AI RMF and EU AI Act.</p>
                         </div>
-                        <h3 class="case-study-card__title">AI Governance &mdash; Enterprise AI Usage &amp; Governance Policy</h3>
-                        <p class="case-study-card__summary">Authored the organization's first AI governance policy &mdash; aligning with NIST AI RMF and EU AI Act.</p>
                         <button class="case-study-card__toggle" aria-expanded="false" aria-controls="case-study-2-details">
                             <span>Read case study</span>
                             <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
@@ -436,13 +454,15 @@
 
                     <!-- Case Study 3: Cloud Security -->
                     <article class="case-study-card reveal">
-                        <div class="case-study-card__header">
-                            <span class="case-study-card__tag">Cloud Security</span>
-                            <span class="case-study-card__tag">AWS</span>
-                            <span class="case-study-card__tag">Architecture</span>
+                        <div class="case-study-card__body">
+                            <div class="case-study-card__header">
+                                <span class="case-study-card__tag">Cloud Security</span>
+                                <span class="case-study-card__tag">AWS</span>
+                                <span class="case-study-card__tag">Architecture</span>
+                            </div>
+                            <h3 class="case-study-card__title">Cloud Security &mdash; AWS Network Security Hardening</h3>
+                            <p class="case-study-card__summary">Led AWS network security hardening &mdash; designing phased NACL controls and tightening Security Group port restrictions across the cloud environment.</p>
                         </div>
-                        <h3 class="case-study-card__title">Cloud Security &mdash; AWS Network Security Hardening</h3>
-                        <p class="case-study-card__summary">Led AWS network security hardening &mdash; designing phased NACL controls and tightening Security Group port restrictions across the cloud environment.</p>
                         <button class="case-study-card__toggle" aria-expanded="false" aria-controls="case-study-3-details">
                             <span>Read case study</span>
                             <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
@@ -466,13 +486,15 @@
 
                     <!-- Case Study 4: Human Risk / Phishing -->
                     <article class="case-study-card reveal">
-                        <div class="case-study-card__header">
-                            <span class="case-study-card__tag">Security Awareness</span>
-                            <span class="case-study-card__tag">Human Risk</span>
-                            <span class="case-study-card__tag">Metrics</span>
+                        <div class="case-study-card__body">
+                            <div class="case-study-card__header">
+                                <span class="case-study-card__tag">Security Awareness</span>
+                                <span class="case-study-card__tag">Human Risk</span>
+                                <span class="case-study-card__tag">Metrics</span>
+                            </div>
+                            <h3 class="case-study-card__title">Human Risk &mdash; Phishing Simulation Program</h3>
+                            <p class="case-study-card__summary">Designed and executed a phishing program that reduced click-through rates by <strong>65%</strong>.</p>
                         </div>
-                        <h3 class="case-study-card__title">Human Risk &mdash; Phishing Simulation Program</h3>
-                        <p class="case-study-card__summary">Designed and executed a phishing program that reduced click-through rates by <strong>65%</strong>.</p>
                         <button class="case-study-card__toggle" aria-expanded="false" aria-controls="case-study-4-details">
                             <span>Read case study</span>
                             <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
@@ -495,13 +517,15 @@
 
                     <!-- Case Study 5: Threat Modeling -->
                     <article class="case-study-card reveal">
-                        <div class="case-study-card__header">
-                            <span class="case-study-card__tag">Threat Modeling</span>
-                            <span class="case-study-card__tag">Security Architecture</span>
-                            <span class="case-study-card__tag">STRIDE / LINDDUN</span>
+                        <div class="case-study-card__body">
+                            <div class="case-study-card__header">
+                                <span class="case-study-card__tag">Threat Modeling</span>
+                                <span class="case-study-card__tag">Security Architecture</span>
+                                <span class="case-study-card__tag">STRIDE / LINDDUN</span>
+                            </div>
+                            <h3 class="case-study-card__title">Threat Modeling &mdash; STRIDE &amp; LINDDUN for Cloud Applications</h3>
+                            <p class="case-study-card__summary">Built the threat modeling program from scratch using STRIDE (security) and LINDDUN (privacy) methodologies.</p>
                         </div>
-                        <h3 class="case-study-card__title">Threat Modeling &mdash; STRIDE &amp; LINDDUN for Cloud Applications</h3>
-                        <p class="case-study-card__summary">Built the threat modeling program from scratch using STRIDE (security) and LINDDUN (privacy) methodologies.</p>
                         <button class="case-study-card__toggle" aria-expanded="false" aria-controls="case-study-5-details">
                             <span>Read case study</span>
                             <svg class="icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
@@ -645,7 +669,7 @@
                     </h3>
                 </div>
                 
-                <div class="projects__grid">
+                <div class="projects__grid" id="projects-grid-security">
                     <!-- Security Project 1 -->
                     <article class="project-card reveal" data-category="security">
                         <div class="project-card__header">
@@ -664,7 +688,7 @@
                         <div class="project-card__metrics">
                             <span class="metric-badge"><strong>~50%</strong> faster triage</span>
                             <span class="metric-badge"><strong>200+</strong> daily alerts processed</span>
-                            <span class="metric-badge"><strong>Lower</strong> false positive rate</span>
+                            <span class="metric-badge metric-badge--word"><strong>Lower</strong> false positive rate</span>
                         </div>
                         <p class="project-card__summary">Built intelligent L1 alert triage workflow &mdash; iteratively improved through enrichment, correlation, and false-positive tuning. Now leading its rebuild on n8n to extend it to L2 analysis.</p>
                         <button class="project-card__toggle" aria-expanded="false" aria-controls="sec-project-1-details">
@@ -729,8 +753,8 @@
                         </div>
                         <h3 class="project-card__title">AI Usage & Governance Policy</h3>
                         <div class="project-card__metrics">
-                            <span class="metric-badge"><strong>Org-wide</strong> policy</span>
-                            <span class="metric-badge"><strong>Responsible AI</strong> adoption</span>
+                            <span class="metric-badge metric-badge--word"><strong>Org-wide</strong> policy</span>
+                            <span class="metric-badge metric-badge--word"><strong>Responsible AI</strong> adoption</span>
                         </div>
                         <p class="project-card__summary">Authored the organization's AI Usage and Governance Policy, establishing guardrails for responsible and secure AI adoption across the business unit.</p>
                         <button class="project-card__toggle" aria-expanded="false" aria-controls="sec-project-2-details">
@@ -781,8 +805,8 @@
                         </div>
                         <h3 class="project-card__title">NIST-Aligned Incident Response Program</h3>
                         <div class="project-card__metrics">
-                            <span class="metric-badge"><strong>NIST</strong> aligned</span>
-                            <span class="metric-badge"><strong>P1-P4</strong> workflows</span>
+                            <span class="metric-badge metric-badge--word"><strong>NIST</strong> aligned</span>
+                            <span class="metric-badge metric-badge--word"><strong>P1-P4</strong> workflows</span>
                         </div>
                         <p class="project-card__summary">Developed comprehensive IR framework with defined RACI, escalation workflows, playbooks, and metrics.</p>
                         <button class="project-card__toggle" aria-expanded="false" aria-controls="sec-project-3-details">
@@ -988,7 +1012,7 @@
                         <h3 class="project-card__title">Pentest Coordination &amp; Hands-On Retesting</h3>
                         <div class="project-card__metrics">
                             <span class="metric-badge"><strong>100%</strong> critical SLA met</span>
-                            <span class="metric-badge"><strong>BurpSuite</strong> retesting</span>
+                            <span class="metric-badge metric-badge--word"><strong>BurpSuite</strong> retesting</span>
                         </div>
                         <p class="project-card__summary">Coordinate annual penetration testing engagements and personally retest every finding using BurpSuite and other tools &mdash; validating that remediation is actually effective before sign-off.</p>
                         <button class="project-card__toggle" aria-expanded="false" aria-controls="sec-project-7-details">
@@ -1137,8 +1161,8 @@
                         </div>
                         <h3 class="project-card__title">SSO Hardening &mdash; Microsoft Entra ID</h3>
                         <div class="project-card__metrics">
-                            <span class="metric-badge"><strong>Enterprise-wide</strong> SSO rollout</span>
-                            <span class="metric-badge"><strong>Reduced</strong> credential attack surface</span>
+                            <span class="metric-badge metric-badge--word"><strong>Enterprise-wide</strong> SSO rollout</span>
+                            <span class="metric-badge metric-badge--word"><strong>Reduced</strong> credential attack surface</span>
                         </div>
                         <p class="project-card__summary">Led the security workstream for SSO integration via Microsoft Entra ID &mdash; hardening authentication flows, reducing password-based attack surface, and enforcing Conditional Access policies across the organization.</p>
                         <button class="project-card__toggle" aria-expanded="false" aria-controls="sec-project-10-details">
@@ -1185,7 +1209,7 @@
                     </h3>
                 </div>
                 
-                <div class="projects__grid">
+                <div class="projects__grid" id="projects-grid-grc">
                     <!-- Leadership Project 2 -->
                     <article class="project-card reveal" data-category="leadership">
                         <div class="project-card__header">
@@ -1202,7 +1226,7 @@
                         <h3 class="project-card__title">Global Retention Policy & Data Governance</h3>
                         <div class="project-card__metrics">
                             <span class="metric-badge"><strong>30%</strong> storage savings</span>
-                            <span class="metric-badge"><strong>GDPR/CCPA</strong> compliant</span>
+                            <span class="metric-badge metric-badge--word"><strong>GDPR/CCPA</strong> compliant</span>
                         </div>
                         <p class="project-card__summary">Led organization-wide data retention policy project ensuring compliance with GDPR, CCPA, and industry regulations.</p>
                         <button class="project-card__toggle" aria-expanded="false" aria-controls="lead-project-2-details">
@@ -1306,8 +1330,8 @@
                         </div>
                         <h3 class="project-card__title">Executive Security Metrics & Dashboards</h3>
                         <div class="project-card__metrics">
-                            <span class="metric-badge"><strong>C-level</strong> reporting</span>
-                            <span class="metric-badge"><strong>Data-driven</strong> decisions</span>
+                            <span class="metric-badge metric-badge--word"><strong>C-level</strong> reporting</span>
+                            <span class="metric-badge metric-badge--word"><strong>Data-driven</strong> decisions</span>
                         </div>
                         <p class="project-card__summary">Built comprehensive security KPI dashboards for C-level executives and board reporting.</p>
                         <button class="project-card__toggle" aria-expanded="false" aria-controls="lead-project-4-details">
@@ -1358,8 +1382,8 @@
                         </div>
                         <h3 class="project-card__title">Enterprise Cloud Security Architecture &amp; Engineering Guidelines</h3>
                         <div class="project-card__metrics">
-                            <span class="metric-badge"><strong>Org-wide</strong> baseline</span>
-                            <span class="metric-badge"><strong>Security-by-Design</strong></span>
+                            <span class="metric-badge metric-badge--word"><strong>Org-wide</strong> baseline</span>
+                            <span class="metric-badge metric-badge--word"><strong>Security-by-Design</strong></span>
                         </div>
                         <p class="project-card__summary">Authored the Enterprise Cloud Security Architecture &amp; Engineering Guidelines, serving as the security baseline for all new solution designs across the business unit.</p>
                         <button class="project-card__toggle" aria-expanded="false" aria-controls="lead-project-5-details">
@@ -1407,7 +1431,7 @@
                     </h3>
                 </div>
                 
-                <div class="projects__grid">
+                <div class="projects__grid" id="projects-grid-infrastructure">
                     <!-- Infrastructure Project 1 -->
                     <article class="project-card reveal" data-category="infrastructure">
                         <div class="project-card__header">
@@ -1642,7 +1666,7 @@
                         <h3 class="project-card__title">Active Directory & Identity Management</h3>
                         <div class="project-card__metrics">
                             <span class="metric-badge"><strong>3,000+</strong> users</span>
-                            <span class="metric-badge"><strong>Hybrid</strong> identity</span>
+                            <span class="metric-badge metric-badge--word"><strong>Hybrid</strong> identity</span>
                         </div>
                         <p class="project-card__summary">Managed enterprise Active Directory infrastructure for 3,000+ users with Azure AD hybrid integration.</p>
                         <button class="project-card__toggle" aria-expanded="false" aria-controls="infra-project-5-details">
@@ -1691,8 +1715,8 @@
                         </div>
                         <h3 class="project-card__title">Microsoft 365 & Exchange Administration</h3>
                         <div class="project-card__metrics">
-                            <span class="metric-badge"><strong>Enterprise</strong> scale</span>
-                            <span class="metric-badge"><strong>DLP</strong> enabled</span>
+                            <span class="metric-badge metric-badge--word"><strong>Enterprise</strong> scale</span>
+                            <span class="metric-badge metric-badge--word"><strong>DLP</strong> enabled</span>
                         </div>
                         <p class="project-card__summary">Managed enterprise M365 environment including Exchange Online, SharePoint, and Teams for organization-wide collaboration.</p>
                         <button class="project-card__toggle" aria-expanded="false" aria-controls="infra-project-6-details">
@@ -1722,6 +1746,15 @@
                             </div>
                         </div>
                     </article>
+                </div>
+
+                <div class="projects__more">
+                    <button type="button" class="impact-toggle projects__more-toggle" id="projects-more-toggle" aria-expanded="false" aria-controls="projects-grid-security projects-grid-grc projects-grid-infrastructure" hidden>
+                        <span class="impact-toggle__label">Show all projects</span>
+                        <svg class="icon impact-toggle__chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </button>
                 </div>
             </div>
         </section>
@@ -1769,13 +1802,12 @@
                     <article class="timeline__item reveal">
                         <div class="timeline__marker"></div>
                         <div class="timeline__content">
+                            <h3 class="timeline__title">Lead Information Security Engineer <span class="timeline__title-note">(Team Lead)</span></h3>
                             <div class="timeline__header">
-                                <span class="timeline__date">Mar 2024 – Present</span>
                                 <strong class="timeline__company">Cimpress India Private Limited</strong>
                                 <span class="timeline__location remote">Remote</span>
                             </div>
-                            <h3 class="timeline__title">Lead Information Security Engineer</h3>
-                            <p class="timeline__subtitle">(Team Lead)</p>
+                            <p class="timeline__date">Mar 2024 – Present</p>
                             
                             <!-- Ownership & Scope Indicators -->
                             <div class="timeline__ownership">
@@ -1933,11 +1965,11 @@
                     <article class="timeline__item reveal">
                         <div class="timeline__marker"></div>
                         <div class="timeline__content">
+                            <h3 class="timeline__title">Lead Cloud Engineer</h3>
                             <div class="timeline__header">
-                                <span class="timeline__date">Apr 2023 – Feb 2024</span>
                                 <span class="timeline__company">Cimpress India Private Limited</span>
                             </div>
-                            <h3 class="timeline__title">Lead Cloud Engineer</h3>
+                            <p class="timeline__date">Apr 2023 – Feb 2024</p>
                             
                             <!-- Ownership Indicators -->
                             <div class="timeline__ownership">
@@ -2028,11 +2060,11 @@
                     <article class="timeline__item reveal">
                         <div class="timeline__marker"></div>
                         <div class="timeline__content">
+                            <h3 class="timeline__title">Senior Systems Engineer</h3>
                             <div class="timeline__header">
-                                <span class="timeline__date">Jul 2021 – Mar 2023</span>
                                 <span class="timeline__company">Cimpress India Private Limited</span>
                             </div>
-                            <h3 class="timeline__title">Senior Systems Engineer</h3>
+                            <p class="timeline__date">Jul 2021 – Mar 2023</p>
                             
                             <!-- Ownership Indicators -->
                             <div class="timeline__ownership">
@@ -2090,11 +2122,11 @@
                     <article class="timeline__item reveal">
                         <div class="timeline__marker"></div>
                         <div class="timeline__content">
+                            <h3 class="timeline__title">Systems Engineer</h3>
                             <div class="timeline__header">
-                                <span class="timeline__date">Sep 2020 – Jun 2021</span>
                                 <span class="timeline__company">Cimpress India Private Limited</span>
                             </div>
-                            <h3 class="timeline__title">Systems Engineer</h3>
+                            <p class="timeline__date">Sep 2020 – Jun 2021</p>
                             
                             <!-- Impact Summary -->
                             <div class="timeline__summary">
@@ -2149,12 +2181,12 @@
                     <article class="timeline__item reveal">
                         <div class="timeline__marker"></div>
                         <div class="timeline__content">
+                            <h3 class="timeline__title">Server &amp; Infrastructure Engineer</h3>
                             <div class="timeline__header">
-                                <span class="timeline__date">Oct 2019 – Aug 2020</span>
                                 <strong class="timeline__company">ThinkApps Solutions Pvt. Ltd.</strong>
                                 <span class="timeline__location onsite">Onsite</span>
                             </div>
-                            <h3 class="timeline__title">Server &amp; Infrastructure Engineer</h3>
+                            <p class="timeline__date">Oct 2019 – Aug 2020</p>
                             <p class="timeline__subtitle">(Client: STAR India Pvt. Ltd, Hotstar, Walt Disney Company and subsidiaries)</p>
                             
                             <div class="timeline__summary">
@@ -2192,12 +2224,12 @@
                     <article class="timeline__item reveal">
                         <div class="timeline__marker"></div>
                         <div class="timeline__content">
+                            <h3 class="timeline__title">Senior Engineer (Server Management)</h3>
                             <div class="timeline__header">
-                                <span class="timeline__date">Nov 2018 – Sep 2019</span>
                                 <strong class="timeline__company">Microland Limited</strong>
                                 <span class="timeline__location onsite">Onsite</span>
                             </div>
-                            <h3 class="timeline__title">Senior Engineer (Server Management)</h3>
+                            <p class="timeline__date">Nov 2018 – Sep 2019</p>
                             <p class="timeline__subtitle">(Client: TATA AIG General Insurance Company Limited)</p>
                             
                             <div class="timeline__summary">
@@ -2235,12 +2267,12 @@
                     <article class="timeline__item reveal">
                         <div class="timeline__marker"></div>
                         <div class="timeline__content">
+                            <h3 class="timeline__title">Desktop Support Engineer (End User Technical Services)</h3>
                             <div class="timeline__header">
-                                <span class="timeline__date">May 2017 – Apr 2018</span>
                                 <strong class="timeline__company">Nityo Infotech Pvt. Ltd.</strong>
                                 <span class="timeline__location onsite">Onsite</span>
                             </div>
-                            <h3 class="timeline__title">Desktop Support Engineer (End User Technical Services)</h3>
+                            <p class="timeline__date">May 2017 – Apr 2018</p>
                             <p class="timeline__subtitle">(Client: Citi Corp Services India Limited (Citi Bank) and Citi Group)</p>
                             
                             <div class="timeline__summary">
@@ -2278,22 +2310,25 @@
                 <p class="section__subtitle reveal"><span class="text-highlight">Industry-Recognized</span> Credentials & Qualifications</p>
                 
                 <div class="certifications__grid">
-                    <article class="cert-card reveal">
+                    <article class="cert-card reveal cert-card--new">
+                        <span class="cert-card__ribbon">NEW</span>
                         <div class="cert-card__badge">
                             <img src="./images/cism.png" alt="CISM Certification Badge" width="80" height="80">
                         </div>
                         <h3 class="cert-card__title">CISM</h3>
                         <p class="cert-card__issuer">ISACA</p>
                         <p class="cert-card__description">Certified Information Security Manager</p>
-                        <p class="cert-card__dates">Issued Sep 2025 · Expires Jan 2029</p>
-                        <a href="https://www.credly.com/badges/d8f10894-a087-4cae-a167-939609fe21f0/linked_in_profile" target="_blank" rel="noopener noreferrer" class="cert-card__verify" aria-label="Verify CISM certification">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                                <polyline points="15 3 21 3 21 9"></polyline>
-                                <line x1="10" y1="14" x2="21" y2="3"></line>
-                            </svg>
-                            Verify
-                        </a>
+                        <div class="cert-card__footer">
+                            <p class="cert-card__dates">Issued Sep 2025 · Expires Jan 2029</p>
+                            <a href="https://www.credly.com/badges/d8f10894-a087-4cae-a167-939609fe21f0/linked_in_profile" target="_blank" rel="noopener noreferrer" class="cert-card__verify" aria-label="Verify CISM certification">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                    <polyline points="15 3 21 3 21 9"></polyline>
+                                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                                </svg>
+                                Verify
+                            </a>
+                        </div>
                     </article>
 
                     <article class="cert-card reveal cert-card--new">
@@ -2304,7 +2339,17 @@
                         <h3 class="cert-card__title">AWS Security &ndash; Specialty</h3>
                         <p class="cert-card__issuer">Amazon Web Services</p>
                         <p class="cert-card__description">AWS Certified Security &ndash; Specialty</p>
-                        <p class="cert-card__dates">Issued Oct 2026 · Expires Oct 2029</p>
+                        <div class="cert-card__footer">
+                            <p class="cert-card__dates">Issued Oct 2026 · Expires Oct 2029</p>
+                            <a href="https://www.credly.com/badges/edba740d-bd36-4cbf-8906-950e698b509b/linked_in_profile" target="_blank" rel="noopener noreferrer" class="cert-card__verify" aria-label="Verify AWS Security &ndash; Specialty certification">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                    <polyline points="15 3 21 3 21 9"></polyline>
+                                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                                </svg>
+                                Verify
+                            </a>
+                        </div>
                     </article>
 
                     <article class="cert-card reveal">
@@ -2314,15 +2359,17 @@
                         <h3 class="cert-card__title">AWS AI Practitioner</h3>
                         <p class="cert-card__issuer">Amazon Web Services</p>
                         <p class="cert-card__description">Certified AI Practitioner</p>
-                        <p class="cert-card__dates">Issued Dec 2024 · Expires Dec 2027</p>
-                        <a href="https://www.credly.com/badges/d0ab187c-af81-4b24-80cc-fa2df170be8e/linked_in_profile" target="_blank" rel="noopener noreferrer" class="cert-card__verify" aria-label="Verify AWS AI Practitioner certification">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                                <polyline points="15 3 21 3 21 9"></polyline>
-                                <line x1="10" y1="14" x2="21" y2="3"></line>
-                            </svg>
-                            Verify
-                        </a>
+                        <div class="cert-card__footer">
+                            <p class="cert-card__dates">Issued Dec 2024 · Expires Dec 2027</p>
+                            <a href="https://www.credly.com/badges/d0ab187c-af81-4b24-80cc-fa2df170be8e/linked_in_profile" target="_blank" rel="noopener noreferrer" class="cert-card__verify" aria-label="Verify AWS AI Practitioner certification">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                    <polyline points="15 3 21 3 21 9"></polyline>
+                                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                                </svg>
+                                Verify
+                            </a>
+                        </div>
                     </article>
                     
                     <article class="cert-card reveal">
@@ -2332,15 +2379,17 @@
                         <h3 class="cert-card__title">AWS Solutions Architect</h3>
                         <p class="cert-card__issuer">Amazon Web Services</p>
                         <p class="cert-card__description">Solutions Architect – Associate</p>
-                        <p class="cert-card__dates">Issued Jul 2024 · Expires Jul 2027</p>
-                        <a href="https://www.credly.com/badges/20a8203a-1a43-46c0-b390-f5ef16a80dae/linked_in_profile" target="_blank" rel="noopener noreferrer" class="cert-card__verify" aria-label="Verify AWS Solutions Architect certification">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                                <polyline points="15 3 21 3 21 9"></polyline>
-                                <line x1="10" y1="14" x2="21" y2="3"></line>
-                            </svg>
-                            Verify
-                        </a>
+                        <div class="cert-card__footer">
+                            <p class="cert-card__dates">Issued Jul 2024 · Expires Jul 2027</p>
+                            <a href="https://www.credly.com/badges/20a8203a-1a43-46c0-b390-f5ef16a80dae/linked_in_profile" target="_blank" rel="noopener noreferrer" class="cert-card__verify" aria-label="Verify AWS Solutions Architect certification">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                    <polyline points="15 3 21 3 21 9"></polyline>
+                                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                                </svg>
+                                Verify
+                            </a>
+                        </div>
                     </article>
                     
                     <article class="cert-card reveal">
@@ -2350,15 +2399,17 @@
                         <h3 class="cert-card__title">CompTIA Security+</h3>
                         <p class="cert-card__issuer">CompTIA</p>
                         <p class="cert-card__description">Security Fundamentals Certification</p>
-                        <p class="cert-card__dates">Issued May 2024 · Expires May 2027</p>
-                        <a href="https://www.credly.com/badges/1cd895f3-62e9-405c-a717-6e89eba170dd/linked_in_profile" target="_blank" rel="noopener noreferrer" class="cert-card__verify" aria-label="Verify CompTIA Security+ certification">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                                <polyline points="15 3 21 3 21 9"></polyline>
-                                <line x1="10" y1="14" x2="21" y2="3"></line>
-                            </svg>
-                            Verify
-                        </a>
+                        <div class="cert-card__footer">
+                            <p class="cert-card__dates">Issued May 2024 · Expires May 2027</p>
+                            <a href="https://www.credly.com/badges/1cd895f3-62e9-405c-a717-6e89eba170dd/linked_in_profile" target="_blank" rel="noopener noreferrer" class="cert-card__verify" aria-label="Verify CompTIA Security+ certification">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                    <polyline points="15 3 21 3 21 9"></polyline>
+                                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                                </svg>
+                                Verify
+                            </a>
+                        </div>
                     </article>
                     
                     <article class="cert-card reveal">
@@ -2368,15 +2419,17 @@
                         <h3 class="cert-card__title">Azure Security Engineer</h3>
                         <p class="cert-card__issuer">Microsoft</p>
                         <p class="cert-card__description">Azure Security Engineer Associate</p>
-                        <p class="cert-card__dates">Issued May 2024 · Expires May 2027</p>
-                        <a href="https://learn.microsoft.com/en-us/users/akshaysuryawanshi-7249/credentials/28869464516044ff?ref=https%3A%2F%2Fwww.linkedin.com%2F" target="_blank" rel="noopener noreferrer" class="cert-card__verify" aria-label="Verify Azure Security Engineer certification">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                                <polyline points="15 3 21 3 21 9"></polyline>
-                                <line x1="10" y1="14" x2="21" y2="3"></line>
-                            </svg>
-                            Verify
-                        </a>
+                        <div class="cert-card__footer">
+                            <p class="cert-card__dates">Issued May 2024 · Expires May 2027</p>
+                            <a href="https://learn.microsoft.com/en-us/users/akshaysuryawanshi-7249/credentials/28869464516044ff?ref=https%3A%2F%2Fwww.linkedin.com%2F" target="_blank" rel="noopener noreferrer" class="cert-card__verify" aria-label="Verify Azure Security Engineer certification">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                    <polyline points="15 3 21 3 21 9"></polyline>
+                                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                                </svg>
+                                Verify
+                            </a>
+                        </div>
                     </article>
                 </div>
             </div>
@@ -2412,7 +2465,7 @@
                             <div class="contact__details">
                                 <h3>LinkedIn</h3>
                                 <div class="contact__revealed">
-                                    <a href="https://www.linkedin.com/in/akshay-suryawanshi/" target="_blank" rel="noopener noreferrer">linkedin.com/in/akshay-suryawanshi</a>
+                                    <a href="https://www.linkedin.com/in/akshay-suryawanshi/" target="_blank" rel="noopener noreferrer">linkedin.com/in/<wbr><span class="nowrap">akshay-suryawanshi</span></a>
                                     <button class="contact__copy-btn" id="copy-linkedin-btn" aria-label="Copy LinkedIn URL">
                                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                             <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
@@ -2477,8 +2530,8 @@
         <span class="toast__message">Copied to clipboard!</span>
     </div>
 
-    <script src="resume-data.js?v=20261204b"></script>
-    <script src="script.js?v=20261204b"></script>
+    <script src="resume-data.js?v=20261204e"></script>
+    <script src="script.js?v=20261204e"></script>
 </body>
 </html>
 
