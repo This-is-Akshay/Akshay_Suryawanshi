@@ -662,6 +662,27 @@ document.addEventListener('DOMContentLoaded', function() {
             heroMore.setAttribute('aria-hidden', String(expanded));
             var label = heroMoreToggle.querySelector('.impact-toggle__label');
             if (label) label.textContent = expanded ? 'Read more' : 'Show less';
+            if (expanded) scrollHeroToggleIntoView();
+        });
+    }
+
+    // After "Show less", the collapsed text no longer pushes the page down, so the
+    // button can end up above the viewport. Work out where the button will sit once
+    // the collapse finishes and, if it won't be fully visible, scroll it to ~120px
+    // below the fixed header (instantly if the user prefers reduced motion).
+    function scrollHeroToggleIntoView() {
+        var header = document.getElementById('header');
+        var headerHeight = header ? header.getBoundingClientRect().height : 0;
+        var collapsingHeight = heroMore.getBoundingClientRect().height;
+        var rect = heroMoreToggle.getBoundingClientRect();
+        var finalTop = rect.top - collapsingHeight;
+        var finalBottom = rect.bottom - collapsingHeight;
+        if (finalTop >= headerHeight && finalBottom <= window.innerHeight) return;
+
+        var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({
+            top: Math.max(0, window.scrollY + finalTop - headerHeight - 120),
+            behavior: reduceMotion ? 'instant' : 'smooth'
         });
     }
 
