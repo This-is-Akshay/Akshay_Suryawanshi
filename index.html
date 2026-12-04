@@ -37,7 +37,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="styles.css?v=20261204e">
+    <link rel="stylesheet" href="styles.css?v=20261204f">
     <!-- JSON-LD Person schema for SEO. CSP-allowed via sha256 hash above. -->
     <script type="application/ld+json">
     {
@@ -186,6 +186,7 @@
                 </div>
 
                 <div class="hero__details reveal">
+                    <h2 class="hero__group-label hero__summary-label">Professional Summary</h2>
                     <p class="hero__narrative">Lead Information Security Engineer (Team Lead) with 9+ years across infrastructure, cloud and cybersecurity. I own the end-to-end information security program for National Pen (pens.com), a Cimpress business unit with 3,000+ employees across the US, Europe, Australia and New Zealand. My scope spans security architecture, threat modeling (STRIDE, LINDDUN), cloud security (AWS, Azure, OCI), application security and SSDLC, vulnerability management, security operations, incident response, threat intelligence, IAM, AI security and GRC (ISO 27001, SOC 2, NIST CSF, SOX, PCI DSS, GDPR, CCPA). I set the security roadmap with the Senior Leadership Team and hold approval authority over new solutions, architectures and vendors from a security standpoint.</p>
 
                     <div class="hero__more-wrap" id="hero-more" aria-hidden="true">
@@ -206,20 +207,119 @@
                     </div>
 
                     <div class="hero__groups">
-                    <p class="hero__group-label" id="hero-expertise-label">Expertise</p>
-                    <div class="hero__keywords" role="group" aria-labelledby="hero-expertise-label">
-                        <span class="hero__keyword">Cloud Security</span>
-                        <span class="hero__keyword">Security Architecture</span>
-                        <span class="hero__keyword">Incident Response</span>
-                        <span class="hero__keyword">Threat Modeling</span>
-                        <span class="hero__keyword">AppSec</span>
-                        <span class="hero__keyword">Zero Trust</span>
-                        <span class="hero__keyword">Vulnerability Management</span>
-                        <span class="hero__keyword">AI Security</span>
-                        <span class="hero__keyword">GRC</span>
+                    <h2 class="hero__group-label" id="hero-skills-label">Skills</h2>
+                    <div class="hero__skills">
+                        <h3 class="hero__skill-cat" id="hero-skills-arch">Architecture &amp; Cloud</h3>
+                        <div class="hero__keywords" role="group" aria-labelledby="hero-skills-arch">
+                            <span class="hero__keyword">Security Architecture &amp; Zero Trust</span>
+                            <span class="hero__keyword">Cloud Security (AWS, Azure, OCI)</span>
+                            <span class="hero__keyword">CSPM/CNAPP</span>
+                            <span class="hero__keyword">Threat Modeling (STRIDE/LINDDUN)</span>
+                            <span class="hero__keyword">Identity &amp; Access Management</span>
+                            <span class="hero__keyword">Network Security</span>
+                            <span class="hero__keyword">API, Container &amp; IaC Security</span>
+                        </div>
+                        <h3 class="hero__skill-cat" id="hero-skills-secops">Security Operations</h3>
+                        <div class="hero__keywords" role="group" aria-labelledby="hero-skills-secops">
+                            <span class="hero__keyword">SOC Operations</span>
+                            <span class="hero__keyword">SIEM &amp; EDR</span>
+                            <span class="hero__keyword">Incident Response</span>
+                            <span class="hero__keyword">Threat Intelligence</span>
+                            <span class="hero__keyword">Vulnerability Management</span>
+                            <span class="hero__keyword">Penetration Test Management</span>
+                            <span class="hero__keyword">Breach &amp; Attack Simulation</span>
+                            <span class="hero__keyword">AI-Driven Security Automation</span>
+                        </div>
+                        <h3 class="hero__skill-cat" id="hero-skills-appsec">AppSec, AI &amp; Governance</h3>
+                        <div class="hero__keywords" role="group" aria-labelledby="hero-skills-appsec">
+                            <span class="hero__keyword">Application Security &amp; SSDLC (SAST/SCA)</span>
+                            <span class="hero__keyword">AI Security &amp; Governance</span>
+                            <span class="hero__keyword">GRC &amp; Compliance</span>
+                            <span class="hero__keyword">Third-Party Risk Management</span>
+                        </div>
+                        <h3 class="hero__skill-cat" id="hero-skills-lead">Leadership</h3>
+                        <div class="hero__keywords" role="group" aria-labelledby="hero-skills-lead">
+                            <span class="hero__keyword">Security Strategy &amp; Roadmap</span>
+                            <span class="hero__keyword">Executive Reporting</span>
+                            <span class="hero__keyword">Team Leadership</span>
+                            <span class="hero__keyword">Hiring &amp; Mentoring</span>
+                        </div>
+                        <div class="hero__more-wrap hero__skills-more" id="hero-skills-more" aria-hidden="true">
+                            <div class="hero__more-inner">
+                                <h3 class="hero__skill-cat" id="hero-skills-grc">GRC, Compliance &amp; Frameworks</h3>
+                                <div class="hero__keywords" role="group" aria-labelledby="hero-skills-grc">
+                                    <span class="hero__keyword">ISO 27001</span>
+                                    <span class="hero__keyword">SOC 2</span>
+                                    <span class="hero__keyword">SOX Compliance</span>
+                                    <span class="hero__keyword">PCI DSS</span>
+                                    <span class="hero__keyword">GDPR</span>
+                                    <span class="hero__keyword">CCPA</span>
+                                    <span class="hero__keyword">NIST CSF</span>
+                                    <span class="hero__keyword">NIST AI RMF</span>
+                                    <span class="hero__keyword">CIS Benchmarks</span>
+                                    <span class="hero__keyword">OWASP</span>
+                                    <span class="hero__keyword">MITRE ATT&amp;CK</span>
+                                    <span class="hero__keyword">Risk Register Management</span>
+                                </div>
+                                <h3 class="hero__skill-cat" id="hero-skills-tools">Security Tools</h3>
+                                <div class="hero__keywords" role="group" aria-labelledby="hero-skills-tools">
+                                    <span class="hero__keyword">CrowdStrike</span>
+                                    <span class="hero__keyword">Hunters SIEM</span>
+                                    <span class="hero__keyword">Orca Security</span>
+                                    <span class="hero__keyword">Snyk</span>
+                                    <span class="hero__keyword">Cymulate</span>
+                                    <span class="hero__keyword">Google Threat Intelligence</span>
+                                    <span class="hero__keyword">OutThink</span>
+                                    <span class="hero__keyword">Microsoft Defender</span>
+                                    <span class="hero__keyword">Cribl</span>
+                                    <span class="hero__keyword">Keeper</span>
+                                    <span class="hero__keyword">Mimecast</span>
+                                    <span class="hero__keyword">DNSFilter</span>
+                                    <span class="hero__keyword">Tenable</span>
+                                    <span class="hero__keyword">Burp Suite</span>
+                                    <span class="hero__keyword">VirusTotal</span>
+                                    <span class="hero__keyword">Flare.io</span>
+                                    <span class="hero__keyword">Cylance</span>
+                                    <span class="hero__keyword">Cyble</span>
+                                </div>
+                                <h3 class="hero__skill-cat" id="hero-skills-infra">AI Automation, Cloud &amp; Infrastructure</h3>
+                                <div class="hero__keywords" role="group" aria-labelledby="hero-skills-infra">
+                                    <span class="hero__keyword">Power Automate</span>
+                                    <span class="hero__keyword">n8n</span>
+                                    <span class="hero__keyword">Python</span>
+                                    <span class="hero__keyword">PowerShell</span>
+                                    <span class="hero__keyword">Lambda</span>
+                                    <span class="hero__keyword">Jira</span>
+                                    <span class="hero__keyword">ServiceNow</span>
+                                    <span class="hero__keyword">GitHub Copilot</span>
+                                    <span class="hero__keyword">Claude Code</span>
+                                    <span class="hero__keyword">OpenAI Codex</span>
+                                    <span class="hero__keyword">AWS</span>
+                                    <span class="hero__keyword">Azure</span>
+                                    <span class="hero__keyword">OCI</span>
+                                    <span class="hero__keyword">VMware vSphere</span>
+                                    <span class="hero__keyword">Microsoft 365</span>
+                                    <span class="hero__keyword">SharePoint</span>
+                                    <span class="hero__keyword">Windows Server</span>
+                                    <span class="hero__keyword">Microsoft Entra ID</span>
+                                    <span class="hero__keyword">Intune</span>
+                                    <span class="hero__keyword">Active Directory</span>
+                                    <span class="hero__keyword">IAM</span>
+                                    <span class="hero__keyword">MDM/MAM</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="hero__skills-toggle-wrap">
+                            <button type="button" class="impact-toggle hero__skills-toggle" id="hero-skills-toggle" aria-expanded="false" aria-controls="hero-skills-more">
+                                <span class="impact-toggle__label">Show all skills</span>
+                                <svg class="icon impact-toggle__chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                    <polyline points="6 9 12 15 18 9"></polyline>
+                                </svg>
+                            </button>
+                        </div>
                     </div>
 
-                    <p class="hero__group-label" id="hero-certs-label">Certifications</p>
+                    <h2 class="hero__group-label" id="hero-certs-label">Certifications</h2>
                     <div class="hero__cert-badges" role="group" aria-labelledby="hero-certs-label">
                         <a href="https://www.credly.com/badges/d8f10894-a087-4cae-a167-939609fe21f0/linked_in_profile" target="_blank" rel="noopener noreferrer" class="hero__cert-badge hero__cert-badge--cism" aria-label="Verify CISM certification on Credly"><svg class="hero__cert-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg><span>CISM</span><svg class="hero__cert-ext" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
                         <a href="https://www.credly.com/badges/edba740d-bd36-4cbf-8906-950e698b509b/linked_in_profile" target="_blank" rel="noopener noreferrer" class="hero__cert-badge hero__cert-badge--aws" aria-label="Verify AWS Security &ndash; Specialty certification on Credly"><svg class="hero__cert-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg><span>AWS Security &ndash; Specialty</span><svg class="hero__cert-ext" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg></a>
@@ -2530,8 +2630,8 @@
         <span class="toast__message">Copied to clipboard!</span>
     </div>
 
-    <script src="resume-data.js?v=20261204e"></script>
-    <script src="script.js?v=20261204e"></script>
+    <script src="resume-data.js?v=20261204f"></script>
+    <script src="script.js?v=20261204f"></script>
 </body>
 </html>
 

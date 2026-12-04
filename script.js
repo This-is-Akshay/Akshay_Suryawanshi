@@ -821,17 +821,21 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // Hero intro "Read more" / "Show less" toggle.
-    var heroMoreToggle = document.getElementById('hero-more-toggle');
-    var heroMore = document.getElementById('hero-more');
-    if (heroMoreToggle && heroMore) {
-        heroMoreToggle.addEventListener('click', function () {
-            var expanded = heroMoreToggle.getAttribute('aria-expanded') === 'true';
-            heroMoreToggle.setAttribute('aria-expanded', String(!expanded));
-            heroMore.setAttribute('aria-hidden', String(expanded));
-            var label = heroMoreToggle.querySelector('.impact-toggle__label');
-            if (label) label.textContent = expanded ? 'Read more' : 'Show less';
-            if (expanded) scrollHeroToggleIntoView();
+    // Hero collapsibles: intro "Read more" / "Show less" and "Show all skills".
+    setupHeroToggle('hero-more-toggle', 'hero-more', 'Read more', 'Show less');
+    setupHeroToggle('hero-skills-toggle', 'hero-skills-more', 'Show all skills', 'Show fewer skills');
+
+    function setupHeroToggle(toggleId, panelId, moreLabel, lessLabel) {
+        var toggle = document.getElementById(toggleId);
+        var panel = document.getElementById(panelId);
+        if (!toggle || !panel) return;
+        toggle.addEventListener('click', function () {
+            var expanded = toggle.getAttribute('aria-expanded') === 'true';
+            toggle.setAttribute('aria-expanded', String(!expanded));
+            panel.setAttribute('aria-hidden', String(expanded));
+            var label = toggle.querySelector('.impact-toggle__label');
+            if (label) label.textContent = expanded ? moreLabel : lessLabel;
+            if (expanded) scrollHeroToggleIntoView(toggle, panel);
         });
     }
 
@@ -839,11 +843,11 @@ document.addEventListener('DOMContentLoaded', function() {
     // button can end up above the viewport. Work out where the button will sit once
     // the collapse finishes and, if it won't be fully visible, scroll it to ~120px
     // below the fixed header (instantly if the user prefers reduced motion).
-    function scrollHeroToggleIntoView() {
+    function scrollHeroToggleIntoView(toggle, panel) {
         var header = document.getElementById('header');
         var headerHeight = header ? header.getBoundingClientRect().height : 0;
-        var collapsingHeight = heroMore.getBoundingClientRect().height;
-        var rect = heroMoreToggle.getBoundingClientRect();
+        var collapsingHeight = panel.getBoundingClientRect().height;
+        var rect = toggle.getBoundingClientRect();
         var finalTop = rect.top - collapsingHeight;
         var finalBottom = rect.bottom - collapsingHeight;
         if (finalTop >= headerHeight && finalBottom <= window.innerHeight) return;

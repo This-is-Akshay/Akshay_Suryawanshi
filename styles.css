@@ -952,10 +952,39 @@ main > section:nth-of-type(even) {
     margin: calc(-1 * var(--sp-8)) 0 var(--sp-32);
 }
 
-/* Two chip groups: Expertise (topic tags) and Certifications (credentials).
-   24px between groups, 8px between chips. */
+/* Hero labels: Professional Summary, Skills, Certifications (h2s styled as
+   eyebrows). Skills are grouped by the CV's categories; the first four show,
+   the rest sit behind "Show all skills". 24px between groups, 8px between chips. */
 .hero__group-label {
     margin-bottom: var(--sp-8);
+}
+
+.hero__skill-cat {
+    margin: 0 0 6px;
+    font-family: var(--font-body);
+    font-size: var(--fs-12);
+    font-weight: var(--fw-semibold);
+    line-height: 1.4;
+    letter-spacing: 0;
+    color: var(--color-text-muted);
+}
+
+.hero__skills {
+    margin-bottom: var(--sp-24);
+}
+
+.hero__skills .hero__keywords {
+    margin-bottom: var(--sp-16);
+}
+
+/* a long CV skill may wrap inside its chip on very narrow phones */
+.hero__skills .hero__keyword {
+    max-width: 100%;
+    white-space: normal;
+}
+
+.hero__skills-toggle-wrap {
+    margin-top: calc(-1 * var(--sp-4));
 }
 
 .hero__keywords,
