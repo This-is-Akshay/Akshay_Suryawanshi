@@ -1,0 +1,11 @@
+{
+  "name": "akshaysuryawanshi-portfolio",
+  "private": true,
+  "description": "Static portfolio site. No build step; npm is only used to regenerate the social preview image.",
+  "scripts": {
+    "og:build": "node scripts/og-image/build.js"
+  },
+  "devDependencies": {
+    "playwright-core": "1.49.1"
+  }
+}
